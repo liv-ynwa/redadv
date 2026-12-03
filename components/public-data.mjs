@@ -60,7 +60,7 @@ const picks = record('', {
   scorers:record('', {main:list(candidate), backup:list(candidate)}),
   assists:record('', {main:candidate, backup:candidate})
 });
-const matchFixture = record('id kind date kickoff opponent code home horizon competition comp timestamp', {
+const matchFixture = record('id kind date kickoff reportRevision opponent code home horizon competition comp timestamp', {
   score:list(numbers), actual:numbers, style:styleRow, routes:byKey(picks)
 });
 const matchday = record('defaultModel leagueId', {
