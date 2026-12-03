@@ -296,7 +296,7 @@
         if(d.matchday){const detail=document.createElement('mp-matchday');detail.data=d.matchday;if(b.hasAttribute('data-league')){detail.followLeague=true;detail.panel='team';}openDetail(this,'Matchday', '',detail);return;}
         const scorers = Object.entries(d.scorerProbabilities || {});
         const probabilities = scorers.length ? '<h3 class="mp-subheading">Chance of scoring</h3>'+table(['Goalscorer picks','Probability'],scorers.map(([name,probability])=>[esc(name),fmt(probability,'%')])) : '';
-        openDetail(this,d.home+' vs '+d.away,'<p class="mp-lead">'+esc(d.league)+' · '+esc(d.location)+'</p>'+metrics([['Kick-off',d.date+' '+d.time],['Time zone',d.zone],['Status',d.status]])+table(['Forecast','Score','Goalscorer picks'],(d.picks||[]).map(p=>[esc(p.label),esc(p.score.join(' – ')),(p.scorers||[]).map(esc).join(', ')||'No picks available']))+probabilities+'<p class="mp-note">Scores show Liverpool first.</p>');
+        openDetail(this,d.home+' vs '+d.away,'<p class="mp-lead">'+esc(d.league)+' · '+esc(d.location)+'</p>'+metrics([['Kick-off',d.date+' '+d.time],['Time zone',d.zone],['Status',d.status]])+table(['Forecast','Score','Goalscorer picks'],(d.picks||[]).map(p=>[esc(p.label),esc(p.score.join(' – ')),(p.scorers||[]).map(esc).join(', ')||'No picks available']))+probabilities+'<p class="mp-note">Scores follow the team order above.</p>');
       }
     }
   }
@@ -1059,6 +1059,8 @@
     act(b){if(b.hasAttribute('data-mode')){this.mode=b.dataset.mode;this.refresh('data-mode',this.mode);}}
   }
   const fixturesText = rows => (rows||[]).map(r=>(r.kickoff?.slice(0,10)||r.date)+' vs '+r.opponent).join(' / ');
+  // Matchday stores pairs as Liverpool/opponent. Fixture cards already receive home/away pairs.
+  const fixtureOrder = (fixture, pair) => fixture.home===false && Array.isArray(pair) && pair.length===2 ? [pair[1],pair[0]] : pair;
   const scoreText = score => Array.isArray(score) && score.length===2 ? score.map(x=>valid(x)?x:'—').join(' – ') : '—';
   const pointText = n => valid(n) ? fixed(n,1)+' pts' : 'Unavailable';
   const rangeText = range => range?.length===2 && range.every(valid) ? range.map(n=>Number(n.toFixed(2))).join('–')+' pts' : 'Unavailable';
@@ -1146,12 +1148,12 @@
       const pick=(p)=>'<div class="mp-nom"><span>'+esc(p.name)+'</span><b>'+fmt(p.probability,'%')+'</b>'+(f.kind==='played'?resultBadge(p.hit):'')+'</div>';
       const cards=f.score.map((v,i)=>{
         const which=i===0?'main':'backup', list=route?.scorers?.[which];
-        const sides=f.kind!=='played'?'':['Liverpool',f.opponent].map((side,j)=>'<span>'+esc(side)+' goals '+resultBadge(valid(f.actual?.[j])&&valid(v?.[j])?v[j]===f.actual[j]:null)+'</span>').join('');
-        return '<section class="mp-score-option"><small>'+(i?'Alternative score':'Primary score')+'</small><strong>'+scoreText(v)+'</strong><div class="mp-side-results">'+sides+'</div><h4>Goalscorer picks</h4>'+
+        const sides=f.kind!=='played'?'':fixtureOrder(f,[0,1]).map(j=>'<span>'+esc(j===0?'Liverpool':f.opponent)+' goals '+resultBadge(valid(f.actual?.[j])&&valid(v?.[j])?v[j]===f.actual[j]:null)+'</span>').join('');
+        return '<section class="mp-score-option"><small>'+(i?'Alternative score':'Primary score')+'</small><strong>'+scoreText(fixtureOrder(f,v))+'</strong><div class="mp-side-results">'+sides+'</div><h4>Goalscorer picks</h4>'+
           (list?.length?list.map(pick).join(''):empty(list && v?.[0]===0?'Liverpool are predicted to finish without a goal.':'No picks published.'))+'</section>';
       }).join('');
       return (models.length?selector('eventModel','Forecast option',forecastOptions(this.data.models,'key').filter(([key])=>f.routes?.[key]),model.key):'')+
-        '<div class="mp-option-grid">'+cards+'</div><p class="mp-note">Score predictions show Liverpool first.</p><h4 class="mp-subheading">Assist picks</h4>'+
+        '<div class="mp-option-grid">'+cards+'</div><p class="mp-note">Scores follow the team order above.</p><h4 class="mp-subheading">Assist picks</h4>'+
         (route?.assists?['main','backup'].filter(k=>route.assists[k]).map(k=>'<div class="mp-assist-row"><small>'+(k==='main'?'Primary pick':'Alternative pick')+'</small>'+pick(route.assists[k])+'</div>').join(''):empty('No assist pick for this forecast.'));
     }
     teamPanel(f){
@@ -1161,7 +1163,7 @@
       const discipline=next?(valid(d.cards?.expected)||valid(d.cards?.red)?d.cards:null):(d.cards?.history||[]).find(r=>r.date===f.date && r.opponent===f.opponent);
       let html='<h4 class="mp-subheading">Team form</h4>';
       if(state)html+=metrics([['Single-match forecast',pointText(state.point)],['Forecast range',rangeText(state.window)],['Range confidence',pct(state.confidence)]]);
-      else if(prior)html+=metrics([['Actual total',pointText(prior.state)],['Final score',scoreText(prior.score)]])+
+      else if(prior)html+=metrics([['Actual total',pointText(prior.state)],['Final score',scoreText(fixtureOrder(f,prior.score))]])+
         (prior.forecasts?.length?forecastTable(prior.forecasts):empty('No single-match forecast was saved.'))+scoreMethod('single');
       else html+=empty('No single-match form forecast for this fixture.');
       const segment=d.state?.three;
@@ -1187,13 +1189,14 @@
     }
     view(){
       const f=this.game();if(!f)return empty('No fixtures available.');
+      const [homeTeam,awayTeam]=fixtureOrder(f,['Liverpool',f.opponent]);
       const upcoming=this.data.fixtures.find(g=>g.kind==='next'),scheduled=f.kind==='scheduled' && f.id!==this.data.leagueId;
       const choices=scheduled?[['team','Team outlook']]:[['score','Score and picks'],['team','Team outlook'],['players','Player forecasts']];
       const tab=choices.some(([k])=>k===this.panel)?this.panel:'team';
       const stage=f.kind==='next'?'Next match':f.id===this.data.leagueId?'Next Premier League fixture':f.kind==='scheduled'?'Scheduled fixture':f.kind==='awaiting'?'Kicked off · Result pending':'Full time';
       const picker=selector('fixture','Select match',this.data.fixtures.map(g=>[g.id,(g.kind==='next'?'Next match':g.kind==='played'?'Played':g.kind==='awaiting'?'Result pending':'Scheduled')+' · '+(g.kickoff?.slice(5,10)||g.date.slice(5))+' vs '+g.opponent]),f.id);
       return '<article class="mp-sheet mp-matchday"><div class="mp-game-controls">'+picker+(upcoming&&f!==upcoming?'<button class="mp-text-btn" data-return-next type="button">Back to next match '+icon('arrow')+'</button>':'')+'</div>'+
-        '<header class="mp-game-head"><div><small>'+esc([f.competition,stage].filter(Boolean).join(' · '))+(f.home!=null?(f.home?' · Home':' · Away'):'')+'</small><h3>'+esc(f.home===false?f.opponent:'Liverpool')+' <i>vs</i> '+esc(f.home===false?'Liverpool':f.opponent)+'</h3><p>'+esc(f.kickoff?'UTC+8 '+f.kickoff:f.date+' · Match date')+'</p></div><div><small>'+(f.kind==='played'?'Final score':'Match status')+'</small><b>'+esc(f.kind==='played'?scoreText(f.home===false?f.actual?.slice().reverse():f.actual):f.kind==='awaiting'?'Result pending':'Upcoming')+'</b></div></header>'+
+        '<header class="mp-game-head"><div><small>'+esc([f.competition,stage].filter(Boolean).join(' · '))+(f.home!=null?(f.home?' · Home':' · Away'):'')+'</small><h3>'+esc(homeTeam)+' <i>vs</i> '+esc(awayTeam)+'</h3><p>'+esc(f.kickoff?'UTC+8 '+f.kickoff:f.date+' · Match date')+'</p></div><div><small>'+(f.kind==='played'?'Final score':'Match status')+'</small><b>'+esc(f.kind==='played'?scoreText(fixtureOrder(f,f.actual)):f.kind==='awaiting'?'Result pending':'Upcoming')+'</b></div></header>'+
         group('Match sections',choices,tab,'panel')+'<div class="mp-game-body">'+(tab==='score'?this.scorePanel(f):tab==='players'?this.playerPanel(f):this.teamPanel(f))+'</div></article>';
     }
     act(b){
