@@ -1100,6 +1100,8 @@
       this.onchange=e=>{
         const field=e.target.dataset.choice;
         if(e.target.closest('.mp-widget')!==this || !['fixture','eventModel','target','playerModel'].includes(field))return;
+        // The embed's outer component selector must not reset this match on an inner selection.
+        e.stopPropagation();
         this[field]=e.target.value;
         if(field==='target')this.playerModel=null;
         if(field==='fixture'){
@@ -1146,10 +1148,11 @@
       const models=(this.data.models||[]).filter(m=>f.routes?.[m.key]);
       const model=models.find(m=>m.key===this.eventModel)||models[0], route=f.routes?.[model?.key];
       const pick=(p)=>'<div class="mp-nom"><span>'+esc(p.name)+'</span><b>'+fmt(p.probability,'%')+'</b>'+(f.kind==='played'?resultBadge(p.hit):'')+'</div>';
+      const teamLabels=fixtureOrder(f,['Liverpool',f.opponent]).map(esc).join(' / ');
       const cards=f.score.map((v,i)=>{
         const which=i===0?'main':'backup', list=route?.scorers?.[which];
         const sides=f.kind!=='played'?'':fixtureOrder(f,[0,1]).map(j=>'<span>'+esc(j===0?'Liverpool':f.opponent)+' goals '+resultBadge(valid(f.actual?.[j])&&valid(v?.[j])?v[j]===f.actual[j]:null)+'</span>').join('');
-        return '<section class="mp-score-option"><small>'+(i?'Alternative score':'Primary score')+'</small><strong>'+scoreText(fixtureOrder(f,v))+'</strong><div class="mp-side-results">'+sides+'</div><h4>Goalscorer picks</h4>'+
+        return '<section class="mp-score-option"><small>'+(i?'Alternative score':'Primary score')+' · '+teamLabels+'</small><strong>'+scoreText(fixtureOrder(f,v))+'</strong><div class="mp-side-results">'+sides+'</div><h4>Goalscorer picks</h4>'+
           (list?.length?list.map(pick).join(''):empty(list && v?.[0]===0?'Liverpool are predicted to finish without a goal.':'No picks published.'))+'</section>';
       }).join('');
       return (models.length?selector('eventModel','Forecast option',forecastOptions(this.data.models,'key').filter(([key])=>f.routes?.[key]),model.key):'')+
