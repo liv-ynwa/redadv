@@ -334,13 +334,13 @@
   const upcomingFixture = f => f?.kind==='next' || f?.kind==='scheduled';
   const fixtureStatus = f => f.kind==='next'?'Upcoming':f.kind==='scheduled'?'Scheduled':f.kind==='awaiting'?'Kicked off · Result pending':'Played';
   const fixtureTime = f => f.kickoff?'UTC+8 '+f.kickoff.slice(5):f.date;
-  function fixtureRows(f,g) {
+  function fixtureRows(f,g,historyMatches=sameGame) {
     if(!f || (['next','scheduled'].includes(f.kind) && sameGame(f,g.nextFixture))){
       return g.items.filter(p=>valid(p.prediction)).map(p=>({p,value:p.prediction,actual:null,kind:p.kind,low:p.low,high:p.high}));
     }
     if(f.kind!=='played' && f.kind!=='awaiting')return [];
-    return [...g.items,...(g.pastPlayers||[])].flatMap(p=>{
-      const h=p.history?.find(r=>sameGame(r,f)) || p.earlier?.find(r=>sameGame(r,f));
+    return [...(g.items||[]),...(g.pastPlayers||[])].flatMap(p=>{
+      const h=p.history?.find(r=>historyMatches(r,f)) || p.earlier?.find(r=>historyMatches(r,f));
       if(!h)return [];
       return [{p,value:h.estimate,actual:h.actual,kind:null,low:h.low,high:h.high}];
     }).sort((a,b)=>(b.value??-Infinity)-(a.value??-Infinity) || String(a.p.id).localeCompare(String(b.p.id)));
@@ -1108,7 +1108,38 @@
       };
     }
     game(){const id=this.followLeague?this.data.leagueId:this.fixture;return this.data.fixtures?.find(f=>f.id===id) || this.data.fixtures?.find(f=>f.kind==='next') || this.data.fixtures?.[0];}
+    savedProbabilityPanel(f) {
+      const notice=empty('No primary or alternative score was saved in Match centre for this match.');
+      const byModel=new Map();
+      const matches=(point,game)=>sameGame(point,game) &&
+        (point.fixtureId==null || String(point.fixtureId)===String(game.id));
+      for(const target of ['scores','assist']){
+        const group=this.data.groups?.[target];
+        if(!group)continue;
+        for(const route of routesFor(group)){
+          const players=byModel.get(route.modelKey) || new Map();
+          for(const {p,value} of fixtureRows(f,route,matches)){
+            if(p.id==null || !p.name || !valid(value) || value<0 || value>100)continue;
+            const row=players.get(p.id) || {name:p.name};
+            row[target]=value;
+            players.set(p.id,row);
+          }
+          if(players.size)byModel.set(route.modelKey,players);
+        }
+      }
+      const options=forecastOptions(this.data.models || [],'key').filter(([key])=>byModel.has(key));
+      if(!options.length)return notice;
+      const model=options.find(([key])=>key===this.eventModel)?.[0] ?? options[0][0];
+      const rows=Array.from(byModel.get(model).values()).sort((a,b)=>
+        (b.scores ?? -1)-(a.scores ?? -1) || (b.assist ?? -1)-(a.assist ?? -1) || a.name.localeCompare(b.name));
+      return notice+selector('eventModel','Forecast option',options,model)+
+        '<h4 class="mp-subheading">Pre-match player probabilities</h4>'+
+        table(['Player','Goal probability','Assist probability'],rows.map(row=>[
+          esc(row.name),fmt(row.scores,'%'),fmt(row.assist,'%')
+        ]));
+    }
     scorePanel(f) {
+      if(f.kind==='played' && !f.score?.length)return this.savedProbabilityPanel(f);
       if(!f.score)return empty('No score prediction for this match yet.');
       const models=(this.data.models||[]).filter(m=>f.routes?.[m.key]);
       const model=models.find(m=>m.key===this.eventModel)||models[0], route=f.routes?.[model?.key];
