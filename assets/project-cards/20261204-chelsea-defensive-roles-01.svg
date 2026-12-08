@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<title>Liverpool’s defensive work at Chelsea</title>
+<desc>Two sets of bars for Virgil van Dijk and Alexis Mac Allister. One compares clearances and blocks, the other ball regains. Forecasts apply if the player appears.</desc>
+<rect width="1080" height="1350" fill="#1b1421"/>
+<path d="M0 324L1080 69M0 388L1080 133" stroke="#8e455e" stroke-width="1.5" opacity=".25"/>
+<text x="65" y="75" fill="#f6a9b6" font-family="Avenir Next, Helvetica, sans-serif" font-size="23" font-weight="710" letter-spacing="4" text-anchor="start">RED HALF LAB</text>
+<text x="1015" y="75" fill="#f6a9b6" font-family="Avenir Next, Helvetica, sans-serif" font-size="23" font-weight="680" letter-spacing="2" text-anchor="end">CHELSEA v LIVERPOOL</text>
+<text x="65" y="192" fill="#f9efe4" font-family="DIN Condensed, Helvetica, sans-serif" font-size="83" font-weight="720" letter-spacing="-1.1" text-anchor="start">TWO WAYS TO DEFEND</text>
+<text x="65" y="262" fill="#f9efe4" font-family="DIN Condensed, Helvetica, sans-serif" font-size="83" font-weight="720" letter-spacing="-1.1" text-anchor="start">AT STAMFORD BRIDGE</text>
+<text x="65" y="319" fill="#e6c7ce" font-family="Avenir Next, Helvetica, sans-serif" font-size="30" font-weight="520" letter-spacing="0" text-anchor="start">REDS predictions if each player appears</text>
+<rect x="65" y="367" width="950" height="365" rx="18" fill="#f9efe4"/>
+<text x="98" y="430" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="39" font-weight="730" letter-spacing="-0.5" text-anchor="start">Clearances and blocks</text>
+<text x="98" y="472" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="25" font-weight="520" letter-spacing="0" text-anchor="start">Includes goal-line clearances</text>
+<path d="M345.0 538L345.0 656" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="345.0" y="521" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">0</text>
+<path d="M486.25 538L486.25 656" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="486.25" y="521" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">2</text>
+<path d="M627.5 538L627.5 656" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="627.5" y="521" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">4</text>
+<path d="M768.75 538L768.75 656" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="768.75" y="521" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">6</text>
+<path d="M910.0 538L910.0 656" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="910.0" y="521" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">8</text>
+<text x="98" y="580" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="690" letter-spacing="-0.6" text-anchor="start">Virgil van Dijk</text>
+<rect x="345" y="558" width="441.275" height="26" rx="4" fill="#e34362"/>
+<text x="973" y="581" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="31" font-weight="750" letter-spacing="0" text-anchor="end">6.2</text>
+<text x="98" y="643" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="690" letter-spacing="-0.6" text-anchor="start">Alexis Mac Allister</text>
+<rect x="345" y="621" width="104.978" height="26" rx="4" fill="#88d7bd"/>
+<text x="973" y="644" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="31" font-weight="750" letter-spacing="0" text-anchor="end">1.5</text>
+<rect x="65" y="772" width="950" height="365" rx="18" fill="#f9efe4"/>
+<text x="98" y="835" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="39" font-weight="730" letter-spacing="-0.5" text-anchor="start">Ball regains</text>
+<text x="98" y="877" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="25" font-weight="520" letter-spacing="0" text-anchor="start">Successful tackles, interceptions and recoveries</text>
+<path d="M345.0 943L345.0 1061" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="345.0" y="926" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">0</text>
+<path d="M486.25 943L486.25 1061" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="486.25" y="926" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">2</text>
+<path d="M627.5 943L627.5 1061" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="627.5" y="926" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">4</text>
+<path d="M768.75 943L768.75 1061" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="768.75" y="926" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">6</text>
+<path d="M910.0 943L910.0 1061" fill="none" stroke="#ddc9c2" stroke-width="1.5"/>
+<text x="910.0" y="926" fill="#765966" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="550" letter-spacing="0" text-anchor="middle">8</text>
+<text x="98" y="985" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="690" letter-spacing="-0.6" text-anchor="start">Virgil van Dijk</text>
+<rect x="345" y="963" width="366.953" height="26" rx="4" fill="#e34362"/>
+<text x="973" y="986" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="31" font-weight="750" letter-spacing="0" text-anchor="end">5.2</text>
+<text x="98" y="1048" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="690" letter-spacing="-0.6" text-anchor="start">Alexis Mac Allister</text>
+<rect x="345" y="1026" width="481.192" height="26" rx="4" fill="#88d7bd"/>
+<text x="973" y="1049" fill="#281522" font-family="Avenir Next, Helvetica, sans-serif" font-size="31" font-weight="750" letter-spacing="0" text-anchor="end">6.8</text>
+<path d="M65 1190L1015 1190" fill="none" stroke="#65414f" stroke-width="1.5"/>
+<text x="65" y="1239" fill="#e6c7ce" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="530" letter-spacing="0" text-anchor="start">Forecast 4 Dec 2026  /  Match 5 Dec 2026</text>
+<text x="1015" y="1239" fill="#f6a9b6" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="710" letter-spacing="1.5" text-anchor="end">REDHALFLAB.COM</text>
+</svg>
