@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<title>Against Leeds, Van Dijk leads Liverpool’s aerial forecast</title>
+<desc>Four Liverpool defenders on a diverging scale of aerial duels won minus lost, conditional on appearance and contesting an aerial duel.</desc>
+<rect width="1080" height="1350" fill="#f9f0e5"/>
+<path d="M0 0H1080V420L0 478Z" fill="#381627"/>
+<path d="M575 306Q806 101 922 242" fill="none" stroke="#eab0bf" stroke-width="2" stroke-opacity=".33" stroke-dasharray="8 11"/>
+<circle cx="930" cy="254" r="26" stroke="#eeaeba" stroke-width="2" fill="#5a1f35"/>
+<path d="M922 248l9-6 9 7-3 11-11 0z" fill="none" stroke="#eeaeba" stroke-width="1.5"/>
+<text x="72" y="77" font-family="Avenir Next, Helvetica, sans-serif" font-size="23" font-weight="750" fill="#f2bdc9" letter-spacing="4" text-anchor="start">RED HALF LAB</text>
+<text x="1008" y="77" font-family="Avenir Next, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f2bdc9" letter-spacing="1.8" text-anchor="end">LIVERPOOL v LEEDS UNITED</text>
+<text x="72" y="211" font-family="DIN Condensed, Helvetica, sans-serif" font-size="101" font-weight="720" fill="#f9f0e5" letter-spacing="-1.5" text-anchor="start">VAN DIJK IN THE AIR</text>
+<text x="72" y="384" font-family="Avenir Next, Helvetica, sans-serif" font-size="121" font-weight="750" fill="#c7e9d9" letter-spacing="-5" text-anchor="start">+1.87</text>
+<text x="458" y="345" font-family="Avenir Next, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#f9f0e5" letter-spacing="0" text-anchor="start">Projected aerial duel balance</text>
+<text x="458" y="389" font-family="Avenir Next, Helvetica, sans-serif" font-size="26" font-weight="550" fill="#f2bdc9" letter-spacing="0" text-anchor="start">If he plays and contests aerial duels</text>
+<text x="72" y="536" font-family="Avenir Next, Helvetica, sans-serif" font-size="37" font-weight="735" fill="#251921" letter-spacing="-0.75" text-anchor="start">Aerial duels won minus lost</text>
+<text x="72" y="579" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="550" fill="#694b57" letter-spacing="0" text-anchor="start">REDS projections · if each player plays and contests a duel</text>
+<text x="539" y="637" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#694b57" letter-spacing="0" text-anchor="end">More losses</text>
+<text x="745" y="637" font-family="Avenir Next, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#a93049" letter-spacing="0" text-anchor="start">More wins</text>
+<path d="M378 667L378 989" stroke="#dfcfc7" stroke-width="1.5" fill="none" />
+<text x="378" y="1019" font-family="Avenir Next, Helvetica, sans-serif" font-size="20" font-weight="590" fill="#694b57" letter-spacing="0" text-anchor="middle">−2</text>
+<path d="M510 667L510 989" stroke="#dfcfc7" stroke-width="1.5" fill="none" />
+<text x="510" y="1019" font-family="Avenir Next, Helvetica, sans-serif" font-size="20" font-weight="590" fill="#694b57" letter-spacing="0" text-anchor="middle">−1</text>
+<path d="M642 667L642 989" stroke="#865f6f" stroke-width="3" fill="none" />
+<text x="642" y="1019" font-family="Avenir Next, Helvetica, sans-serif" font-size="20" font-weight="590" fill="#694b57" letter-spacing="0" text-anchor="middle">0</text>
+<path d="M774 667L774 989" stroke="#dfcfc7" stroke-width="1.5" fill="none" />
+<text x="774" y="1019" font-family="Avenir Next, Helvetica, sans-serif" font-size="20" font-weight="590" fill="#694b57" letter-spacing="0" text-anchor="middle">+1</text>
+<path d="M906 667L906 989" stroke="#dfcfc7" stroke-width="1.5" fill="none" />
+<text x="906" y="1019" font-family="Avenir Next, Helvetica, sans-serif" font-size="20" font-weight="590" fill="#694b57" letter-spacing="0" text-anchor="middle">+2</text>
+<text x="72" y="719" font-family="Avenir Next, Helvetica, sans-serif" font-size="27" font-weight="730" fill="#251921" letter-spacing="-0.4" text-anchor="start">Virgil van Dijk</text>
+<path d="M378 710L906 710" stroke="#e8d8d1" stroke-width="1.5" fill="none" />
+<path d="M642 710L889.1102040000001 710" stroke="#a93049" stroke-width="10" fill="none" />
+<circle cx="889.110" cy="710" r="13" fill="#a93049" stroke="#f9f0e5" stroke-width="2"/>
+<text x="1008" y="719" font-family="Avenir Next, Helvetica, sans-serif" font-size="30" font-weight="730" fill="#a93049" letter-spacing="0" text-anchor="end">+1.87</text>
+<text x="72" y="808" font-family="Avenir Next, Helvetica, sans-serif" font-size="27" font-weight="730" fill="#251921" letter-spacing="-0.4" text-anchor="start">Joe Gomez</text>
+<path d="M378 799L906 799" stroke="#e8d8d1" stroke-width="1.5" fill="none" />
+<path d="M642 799L648.183144 799" stroke="#596e64" stroke-width="4" fill="none" />
+<circle cx="648.183" cy="799" r="9" fill="#596e64" stroke="#f9f0e5" stroke-width="2"/>
+<text x="1008" y="808" font-family="Avenir Next, Helvetica, sans-serif" font-size="30" font-weight="730" fill="#596e64" letter-spacing="0" text-anchor="end">+0.05</text>
+<text x="72" y="897" font-family="Avenir Next, Helvetica, sans-serif" font-size="27" font-weight="730" fill="#251921" letter-spacing="-0.4" text-anchor="start">Jeremy Jacquet</text>
+<path d="M378 888L906 888" stroke="#e8d8d1" stroke-width="1.5" fill="none" />
+<path d="M642 888L632.173656 888" stroke="#596e64" stroke-width="4" fill="none" />
+<circle cx="632.174" cy="888" r="9" fill="#596e64" stroke="#f9f0e5" stroke-width="2"/>
+<text x="1008" y="897" font-family="Avenir Next, Helvetica, sans-serif" font-size="30" font-weight="730" fill="#596e64" letter-spacing="0" text-anchor="end">−0.07</text>
+<text x="72" y="986" font-family="Avenir Next, Helvetica, sans-serif" font-size="27" font-weight="730" fill="#251921" letter-spacing="-0.4" text-anchor="start">Ronald Araujo</text>
+<path d="M378 977L906 977" stroke="#e8d8d1" stroke-width="1.5" fill="none" />
+<path d="M642 977L629.90154 977" stroke="#596e64" stroke-width="4" fill="none" />
+<circle cx="629.902" cy="977" r="9" fill="#596e64" stroke="#f9f0e5" stroke-width="2"/>
+<text x="1008" y="986" font-family="Avenir Next, Helvetica, sans-serif" font-size="30" font-weight="730" fill="#596e64" letter-spacing="0" text-anchor="end">−0.09</text>
+<path d="M72 1214L1008 1214" stroke="#d6bdb7" stroke-width="2" fill="none" />
+<text x="72" y="1262" font-family="Avenir Next, Helvetica, sans-serif" font-size="24" font-weight="650" fill="#251921" letter-spacing="0" text-anchor="start">REDS forecast · 7 Dec 2026</text>
+<text x="72" y="1297" font-family="Avenir Next, Helvetica, sans-serif" font-size="22" font-weight="520" fill="#694b57" letter-spacing="0" text-anchor="start">Premier League · Anfield · 12 Dec 2026</text>
+<text x="1008" y="1297" font-family="Avenir Next, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#a93049" letter-spacing="1.1" text-anchor="end">REDHALFLAB.COM</text>
+</svg>
