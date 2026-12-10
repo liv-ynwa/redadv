@@ -4,6 +4,7 @@
   const {icon,showDialog,closeDialog,sameGame}=window.RedadvUI;
   const publishedFeed=document.documentElement.dataset.publishedFeed;
   const components=[
+    {key:'performance',name:'Performance candles',group:'Post-match',text:'Explore match and minute candles, moving averages and fixture reviews.',read:()=>({})},
     {key:'matchday',name:'Match centre',group:'Pre-match',text:'Browse fixtures, forecasts and final scores across competitions.',read:s=>(s.matchday)},
     {key:'players',name:'Players to watch',group:'Players',text:'Explore goalscorer and assist picks for each match.',read:s=>({groups:s.players,fixtures:s.matchday.fixtures})},
     {key:'form',name:'Team form',group:'Pre-match',text:'Explore single-match and three-match form forecasts.',read:s=>(s.state)},
@@ -85,6 +86,7 @@
     showDialog(dlg);
   }
   function showComponent(c) {
+    if(c.key==='performance'){location.assign('./performance/');return;}
     if (dlg.open) dlg.close();
     const el=document.createElement('mp-'+c.key);
     el.data=c.data;
