@@ -290,6 +290,18 @@ body.kit {
   background: #f6e4e7;
 }
 
+.art-performance-bg {
+  background: #390f1a;
+}
+
+.art-performance-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
 .art-form-bg {
   background: #dceeed;
 }

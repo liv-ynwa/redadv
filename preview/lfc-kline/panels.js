@@ -165,7 +165,10 @@ function reviewCore(view,game){
   heading.append(jump);view.append(heading);
   const lock=historyReviews.locks[game.date];
   if(lock)view.append(element('small','赛前锁定 '+lock.at.slice(0,16).replace('T',' ')+' UTC · 对账 '+lock.checked.slice(0,10)),sourceLink(lockLinkLabel(game.date),lockedReportLink(game.date)));
-  if(!rows)return;
+  if(!rows){
+    view.append(element('p',deskEnglish?'No REDS review is available for this fixture and metric.':'这场比赛暂无该项目的 REDS 对账。'));
+    return;
+  }
   if(head==='match_score'){
     const card=element('div',undefined,'score-check'),[prediction,actual]=rows['利物浦'];
     for(const [label,value] of [['赛前最可能',prediction],['终场',actual]]){
@@ -203,7 +206,7 @@ function styleAndCards(view,pulse,review){
 function stylePreview(view,index){
   const group=element('div',undefined,'desk-sources');
   for(const [label,desc,path] of [['比赛风格','球队风格','match-style'],['纪律','红黄牌','discipline'],['关注球员','球员预测','players-to-watch'],['门将','扑救与禁区处理','goalkeepers']]){
-    const row=sourceLink('','https://mcp.redhalflab.com/cards/'+path+'?lang=zh');
+    const row=sourceLink('','https://mcp.redhalflab.com/cards/'+path+'?lang='+(deskEnglish?'en':'zh'));
     row.append(element('strong',label),element('small',desc+' ↗'));group.append(row);
   }
   const pulse=marketData.pulse[matches[index].date];

@@ -110,6 +110,7 @@ function showForecast(){
   if(study==='core'){
     const locked=historyReviews.locks[game.date];
     if(!marketData.core[game.date]?.[head]){
+      view.append(element('p',deskEnglish?'No REDS forecast is available for this fixture and metric.':'这场比赛暂无该项目的 REDS 预测。'));
       link.hidden=true;return;
     }
     link.href=redsLink('match/'+redsHeads[head]);link.textContent='reds 同项最新预测 ↗';
@@ -198,7 +199,7 @@ function lockLinkLabel(date){return date===latestReportDate?'reds 最新对账 �
 function lockedReportLink(date){
   return redsLink(date===latestReportDate?'recon':'recon/'+historyReviews.locks[date].id);
 }
-function redsLink(unit){return 'https://redhalflab.com/en/reds?show='+encodeURIComponent(unit)+'&lang=zh';}
+function redsLink(unit){return 'https://redhalflab.com/en/reds?show='+encodeURIComponent(unit)+'&lang='+(deskEnglish?'en':'zh');}
 function archivePicker(open){
   el('fan-picker').hidden=!open;el('fan-detail').hidden=open;
   el('fan-browse').textContent=open?'返回图表':'选题';
