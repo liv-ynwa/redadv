@@ -1,4 +1,5 @@
 const el=id=>document.getElementById(id);
+const deskEnglish=document.documentElement?.lang==='en';
 const color=v=>v>=0?'#ac263e':'#167c77';
 const line=(x,y,X,Y,stroke)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${stroke}"/>`;
 const label=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
@@ -102,7 +103,7 @@ function series(period){
   if(typeof publishedDesk!=='undefined'){
     const offset=historyFixtures.indexOf(matches[0]);
     return publishedDesk.candles[el('pace').value][period].filter(r=>r[1]>=offset&&r[2]<offset+matches.length)
-      .map(([title,first,last,open,high,low,close,story])=>({title,first:first-offset,lastMatch:last-offset,open,high,low,close,story}));
+      .map(([title,first,last,open,high,low,close,story])=>({title,first:first-offset,lastMatch:last-offset,open,high,low,close,story,missing:!Number.isFinite(open)}));
   }
   const bars=[];
   matches.forEach((m,i)=>{
@@ -127,13 +128,15 @@ function series(period){
   return bars;
 }
 let bars=[],active=0;
-function matchClock(point){
-  if(point.minute==='终场')return '终场';
-  return point.minute===0?'开球':point.minute+'′';
+function matchClock(point,english){
+  if(point.minute==='终场')return english?'full time':'终场';
+  if(point.minute===0)return english?'kick-off':'开球';
+  return point.minute+'′';
 }
 const groupOf=Object.fromEntries(Object.entries(typeof catalogue==="undefined"?{}:catalogue).flatMap(([group,fields])=>
   Object.keys(fields).map(key=>[key,group])));
-function explainMove(rows){
+function explainMove(rows,english){
+  const say=(zh,en)=>english?en:zh;
   const sums={};
   const add=(key,delta)=>{sums[key]=(sums[key]??0)+delta};
   for(const {point,prev} of rows){
@@ -144,7 +147,7 @@ function explainMove(rows){
   }
   const net=Object.values(sums).reduce((a,b)=>a+b,0);
   const direction=Math.sign(net);
-  if(Math.abs(net)<1e-8)return '这段走势基本走平';
+  if(Math.abs(net)<1e-8)return say('这段走势基本走平','Form held steady');
   const [driver]=Object.keys(sums).sort((a,b)=>direction*(sums[b]-sums[a]));
   const shots=rows.flatMap(r=>r.point.shots);
   if(driver==='分钟攻势'){
@@ -152,16 +155,22 @@ function explainMove(rows){
     const opening=rows[0].prev.attack;
     const average=observations.reduce((sum,r)=>sum+r.point.attack,0)/(observations.length||1);
     const quieter=Number.isFinite(opening)&&observations.length&&average<opening;
-    const phrase=direction>0?'利物浦在进攻端逐渐占了上风':
-      quieter?'利物浦的攻势缓了下来':'利物浦的进攻势头偏弱';
-    return phrase+(shots.length||rows.some(r=>!r.game.completeShots)?'':'，双方都没再起脚');
+    const phrase=direction>0?say('利物浦在进攻端逐渐占了上风','Liverpool built attacking pressure'):
+      quieter?say('利物浦的攻势缓了下来','Liverpool’s pressure eased'):
+        say('利物浦的进攻势头偏弱','Liverpool struggled to sustain attacks');
+    return phrase+(shots.length||rows.some(r=>!r.game.completeShots)?'':say('，双方都没再起脚',', and neither side took another shot'));
 
   }
   if(driver==='射门机会' && rows.every(r=>r.game.completeShots) && shots.length && rows[0].game===rows.at(-1).game){
     const side=direction>0?1:0,attempts=shots.filter(s=>s[2]===side);
     if(attempts.length){
-      const team=side?'利物浦':rows[0].game.opp;
+      const team=side?say('利物浦','Liverpool'):rows[0].game.opp;
       const count=attempts.length,targets=attempts.filter(s=>s[4]).length;
+      if(english){
+        if(count===1)return team+(targets?' had a shot on target':' took a shot');
+        const streak=shots.length===count?' in a row':'';
+        return `${team} took ${count} shots${streak}, ${targets||'none'} on target`;
+      }
       const number=n=>['零','一','两','三','四','五','六','七','八','九','十'][n]??String(n);
       if(count===1)return team+(targets?'有一脚射正':'完成了一脚射门');
       const run=shots.length===count?'连续':'一共';
@@ -172,36 +181,41 @@ function explainMove(rows){
     const goal=rows.findLast(r=>r.point.gf!==r.prev.gf||r.point.ga!==r.prev.ga);
     if(goal){
       const own=goal.point.gf>goal.prev.gf,gd=goal.point.gf-goal.point.ga;
-      const side=own?'利物浦':'对手';
-      const action=gd===0?'扳平比分':gd===(own?1:-1)?'取得领先':gd*(own?1:-1)>0?'扩大领先优势':'追回一球';
-      return matchClock(goal.point)+' '+side+action+'，比分来到 '+goal.point.gf+'–'+goal.point.ga;
+      const side=own?say('利物浦','Liverpool'):say('对手',goal.game.opp);
+      const previousDifference=(goal.prev.gf-goal.prev.ga)*(own?1:-1);
+      const nextDifference=gd*(own?1:-1);
+      const action=nextDifference===0?say('扳平比分',' equalised'):
+        previousDifference===0?say('取得领先',' took the lead'):
+          nextDifference>0?say('扩大领先优势',' extended the lead'):say('追回一球',' pulled a goal back');
+      const score=goal.point.gf+'–'+goal.point.ga;
+      if(english)return `${side}${action} (${score}) at ${matchClock(goal.point,true)}`;
+      return matchClock(goal.point,false)+' '+side+action+'，比分来到 '+score;
     }
     const end=rows.at(-1).point;
+    if(english){
+      const score=end.gf+'–'+end.ga;
+      return end.gf>end.ga?`Liverpool led ${score}`:end.gf<end.ga?`Liverpool trailed ${score}`:`The score was level at ${score}`;
+    }
     return '利物浦以 '+end.gf+'–'+end.ga+(end.gf>end.ga?' 领先':end.gf<end.ga?' 落后':' 与对手战平');
   }
   if(driver==='黄牌'||driver==='场上人数'){
     const card=rows.flatMap(r=>r.point.cards).find(c=>c[5]&&(driver==='黄牌'?c[3]==='Yellow':c[3]!=='Yellow'));
-    if(card)return card[4]+(driver==='黄牌'?'领到黄牌':'被罚下');
+    if(card)return card[4]+(driver==='黄牌'?say('领到黄牌',' was booked'):say('被罚下',' was sent off'));
   }
   const phrases={
-    '传球与推进':['利物浦的传球推进比此前更顺畅','利物浦向前推进得不如此前顺畅'],
-    '射门机会':['从射门来看，利物浦的机会有所改善','利物浦在射门机会上的优势有所减弱'],
-    '创造机会':['利物浦创造机会的表现有所改善','利物浦创造机会的势头有所减弱'],
-    '对抗':['利物浦在对抗中表现有所改善','利物浦在对抗中更吃力了'],
-    '夺回球权':['利物浦在夺回球权方面有所改善','利物浦在夺回球权方面有所回落'],
-    '后场防守与门将':['利物浦后防和门将的整体表现有所改善','利物浦后防和门将的整体表现有所回落']
+    '传球与推进':[say('利物浦的传球推进比此前更顺畅','Liverpool moved the ball forward more effectively'),say('利物浦向前推进得不如此前顺畅','Liverpool found it harder to progress the ball')],
+    '射门机会':[say('从射门来看，利物浦的机会有所改善','Liverpool had better shooting chances'),say('利物浦在射门机会上的优势有所减弱','Liverpool’s shooting advantage narrowed')],
+    '创造机会':[say('利物浦创造机会的表现有所改善','Liverpool created more chances'),say('利物浦创造机会的势头有所减弱','Liverpool created fewer chances')],
+    '对抗':[say('利物浦在对抗中表现有所改善','Liverpool won more duels'),say('利物浦在对抗中更吃力了','Liverpool struggled in duels')],
+    '夺回球权':[say('利物浦在夺回球权方面有所改善','Liverpool recovered possession more often'),say('利物浦在夺回球权方面有所回落','Liverpool recovered possession less often')],
+    '后场防守与门将':[say('利物浦后防和门将的整体表现有所改善','Liverpool’s defence and goalkeeper improved'),say('利物浦后防和门将的整体表现有所回落','Liverpool’s defensive performance slipped')]
   };
   if(phrases[driver])return phrases[driver][direction>0?0:1];
-  if(driver==='场上人数')return '这段走势仍受双方场上人数差的影响';
-  return '此前的黄牌仍在影响这段走势';
+  if(driver==='场上人数')return say('这段走势仍受双方场上人数差的影响','The difference in player numbers continued to affect play');
+  return say('此前的黄牌仍在影响这段走势','Earlier bookings continued to affect form');
 }
-function describe(){
-  const bar=bars[active],intraday=isIntraday(el('period').value);
-  if(typeof publishedDesk!=='undefined'){
-    el('quote').textContent=bar.title+(bar.first===bar.lastMatch?'　利物浦 vs '+matches[bar.first].opp:'');
-    el('drivers').textContent=publishedDesk.stories[bar.story];return;
-  }
-  if(bar.missing){el("quote").textContent=bar.title;el('drivers').textContent='';return;}
+function candleStory(bar,intraday,english){
+  if(bar.missing)return '';
   const games=matches.slice(bar.first,bar.lastMatch+1),rows=[];
   for(const game of games){
     const start=intraday?bar.start:0,end=intraday?bar.end:game.path.length-1;
@@ -209,14 +223,39 @@ function describe(){
   }
   const upper=bar.high-Math.max(bar.open,bar.close),lower=Math.min(bar.open,bar.close)-bar.low;
   const high=upper>=lower,extreme=rows.findIndex(r=>r.point.value===(high?bar.high:bar.low));
-  const at=rows[extreme],time=(games.length>1?at.game.date.slice(5)+' ':'')+matchClock(at.point);
+  const at=rows[extreme],time=(games.length>1?at.game.date.slice(5)+' · ':'')+matchClock(at.point,english);
   const before=rows.slice(0,extreme+1).filter(r=>r.prev),after=rows.slice(extreme+1).filter(r=>r.prev);
-  let story;
   if(before.length&&after.length&&Math.max(upper,lower)>1e-8){
-    story=explainMove(before)+'，走势在'+time+(high?'达到这段最高点':'落到这段最低点')+'。随后'+explainMove(after)+'。';
-  }else story=explainMove(rows.filter(r=>r.prev))+'。';
-  el('quote').textContent=bar.title+(games.length>1?'':'　利物浦 vs '+games[0].opp);
-  el('drivers').textContent=story;
+    const lead=explainMove(before,english),follow=explainMove(after,english);
+    if(english)return `${lead}. Form reached its ${high?'high':'low'} at ${time}. ${follow}.`;
+    return lead+'，走势在'+time+(high?'达到这段最高点':'落到这段最低点')+'。随后'+follow+'。';
+  }
+  return explainMove(rows.filter(r=>r.prev),english)+(english?'.':'。');
+}
+function candleTitle(bar){
+  return deskEnglish?bar.title.replace(/终场/g,'FT'):bar.title;
+}
+function describe(){
+  const bar=bars[active],quote=el('quote'),title=candleTitle(bar);
+  const date=document.createElement(/^\d{4}-\d{2}-\d{2}/.test(title)?'time':'small');
+  date.textContent=title;
+  if(date.tagName==='TIME')date.dateTime=title.slice(0,10);
+  quote.replaceChildren(date);
+  if(bar.first===bar.lastMatch){
+    const game=matches[bar.first],opponent=deskEnglish?game.opp:club(game),team=deskEnglish?'Liverpool':'利物浦';
+    const fixture=document.createElement('strong');
+    fixture.textContent=game.home?`${team} vs ${opponent}`:`${opponent} vs ${team}`;
+    quote.append(fixture);
+  }
+  const drivers=el('drivers');
+  if(bar.missing){
+    drivers.textContent=deskEnglish?'Performance data is unavailable for this period.':'此时段缺少表现数据。';
+  }else if(typeof publishedDesk!=='undefined'){
+    const story=publishedDesk.stories[bar.story];
+    drivers.textContent=story[deskEnglish?1:0];
+  }else{
+    drivers.textContent=candleStory(bar,isIntraday(el('period').value),deskEnglish);
+  }
 }
 const lengths=[5,10,20,30];
 const palette=['#ad7820','#427bbb','#985796','#56774b'];
@@ -230,16 +269,19 @@ function movingAverage(source,length){
 function initInteractiveChart(){
   const node=el('main'), chart=echarts.init(node,null,{renderer:'canvas'});
   let averages=[],start=0,end=0;
-  const names=['K 线',...lengths.map(n=>'MA'+n)];
+  const names=[deskEnglish?'Performance':'K 线',...lengths.map(n=>'MA'+n)];
+  const priceCells=[...el('prices').querySelectorAll('dd')];
+  const priceLabels=deskEnglish?['Open','High','Low','Close']:['开盘','最高','最低','收盘'];
+  function values(bar){
+    return [bar.open,bar.high,bar.low,bar.close].map(value=>Number.isFinite(value)?value.toFixed(2):'—');
+  }
   function details(index){
-    const b=bars[index];
-    if(b.missing)return '';
-    return '高 '+b.high.toFixed(2)+'　低 '+b.low.toFixed(2)+'　开 '+b.open.toFixed(2)+'　收 '+b.close.toFixed(2);
+    return values(bars[index]).map((value,i)=>`${priceLabels[i]} ${value}`).join(' · ');
   }
   function select(index){
     if(!Number.isInteger(index)||!bars[index])return;
     active=index;
-    el('prices').textContent=details(index);
+    values(bars[index]).forEach((value,i)=>{priceCells[i].textContent=value;});
     describe();
   }
   function display(){
@@ -254,10 +296,10 @@ function initInteractiveChart(){
         formatter:items=>{
           const index=items[0]?.dataIndex;
           if(!bars[index])return '';
-          return bars[index].title+'<br>'+details(index)+'<br>'+lengths.map((n,j)=>
-            'MA'+n+' '+(averages[j][index]?.toFixed(2)??'—')).join('　');
+          return candleTitle(bars[index])+'<br>'+details(index)+'<br>'+lengths.map((n,j)=>
+            'MA'+n+' '+(averages[j][index]?.toFixed(2)??'—')).join(' · ');
         }},
-      xAxis:{type:'category',data:bars.map(b=>b.title),axisTick:{show:false},axisLine:{lineStyle:{color:'#c5c3ba'}},
+      xAxis:{type:'category',data:bars.map(candleTitle),axisTick:{show:false},axisLine:{lineStyle:{color:'#c5c3ba'}},
         axisLabel:{formatter:axisLabel,hideOverlap:true,color:'#666960'}},
       yAxis:{type:'value',scale:true,axisLabel:{show:false},axisPointer:{label:{show:false}},splitNumber:5,
         splitLine:{lineStyle:{color:'#e9e1e3'}}},

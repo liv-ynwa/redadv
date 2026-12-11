@@ -20,7 +20,8 @@
   ];
   const catalog=s=>components.map(c=>({...c,data:s?c.read(s):null}));
   function artwork(s){
-    if(!s)return {};
+    const performance='<img src="./assets/performance-candles.webp" width="960" height="440" alt="">';
+    if(!s)return {performance};
     const match=s.match, next=s.matchday.fixtures.find(f=>f.kind==='next');
     const form=s.state.single, style=s.style.forecasts[0], review=s.review.single[0], check=s.calibration.single.rows[0];
     const league=s.matchday.fixtures.find(f=>f.id===s.matchday.leagueId) || s.matchday.fixtures.find(f=>(f.kind==='next'||f.kind==='scheduled') && sameGame(f,s.players.scores.nextFixture));
@@ -35,6 +36,7 @@
     const trend=(pathPlayer?.history||[]).filter(p=>Number.isFinite(p.estimate)).slice(-10);
     const lastSeason=s.archive.single.at(-1)?.season;
     return {
+      performance,
       matchday:'<div class="art-fixture"><span>Next match · UTC+8</span><strong>'+short+'</strong><b>'+esc(next?.kickoff||'')+'</b></div>',
       archive:'<div class="art-log"><span>Season archive</span><strong>'+(lastSeason?lastSeason+' / '+String(lastSeason+1).slice(-2):'—')+'</strong><div><i></i><i></i><i></i></div></div>',
       calibration:check?'<div class="art-compare"><span>'+esc(check.fixture)+'</span>'+[['Pre-match forecast',check.point],['Actual total',check.actual]].map(([name,n])=>'<div>'+name+' <i style="width:'+Math.min(100,Number(n)||0)+'%"></i>'+num(n,1)+'</div>').join('')+'</div>':artEmpty('art-compare','Match review'),
