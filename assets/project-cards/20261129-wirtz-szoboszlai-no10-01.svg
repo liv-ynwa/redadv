@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+<title id="title">Two calls on Liverpool’s No. 10s</title>
+<desc id="desc">In matches at No. 10, REDS found that Dominik Szoboszlai took more shots, with 80% model confidence, and Florian Wirtz was dispossessed more often, with 84% model confidence. Data through 11 October 2026.</desc>
+<rect x="0" y="0" width="1080" height="1350" fill="#FBF0E4" rx="0"/>
+<rect x="0" y="0" width="1080" height="12" fill="#962B48" rx="0"/>
+<path d="M77 128 H1003" fill="none" stroke="#C7AA9D" stroke-width="2" />
+<text x="78" y="91" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="24" font-weight="750" fill="#962B48" text-anchor="start" letter-spacing="3">RED HALF LAB</text>
+<text x="1002" y="91" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="22" font-weight="650" fill="#685155" text-anchor="end" letter-spacing="2">REDS FAN QUESTIONS</text>
+<text x="76" y="223" font-family="Georgia,serif" font-size="74" font-weight="500" fill="#2A1724" text-anchor="start" letter-spacing="0">Two calls on</text>
+<text x="76" y="308" font-family="Georgia,serif" font-size="74" font-weight="500" fill="#2A1724" text-anchor="start" letter-spacing="0">Liverpool’s No. 10s</text>
+<text x="78" y="362" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="27" font-weight="560" fill="#685155" text-anchor="start" letter-spacing="0">Wirtz and Szoboszlai in their matches at No. 10</text>
+<rect x="76" y="404" width="928" height="335" fill="#F2DCD2" rx="9"/>
+<rect x="76" y="769" width="928" height="335" fill="#E1EBE2" rx="9"/>
+<text x="109" y="461" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="22" font-weight="780" fill="#962B48" text-anchor="start" letter-spacing="3">SHOOTING</text>
+<text x="109" y="543" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="53" font-weight="750" fill="#2A1724" text-anchor="start" letter-spacing="0">Szoboszlai</text>
+<text x="110" y="596" font-family="Georgia,serif" font-size="34" font-weight="570" fill="#2A1724" text-anchor="start" letter-spacing="0">took more shots</text>
+<text x="106" y="689" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="75" font-weight="800" fill="#962B48" text-anchor="start" letter-spacing="-3">80%</text>
+<text x="303" y="687" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="24" font-weight="630" fill="#962B48" text-anchor="start" letter-spacing="0">model confidence</text>
+<text x="109" y="826" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="22" font-weight="780" fill="#2F675D" text-anchor="start" letter-spacing="3">KEEPING THE BALL</text>
+<text x="109" y="908" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="53" font-weight="750" fill="#2A1724" text-anchor="start" letter-spacing="0">Wirtz</text>
+<text x="110" y="961" font-family="Georgia,serif" font-size="34" font-weight="570" fill="#2A1724" text-anchor="start" letter-spacing="0">was dispossessed more often</text>
+<text x="106" y="1054" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="75" font-weight="800" fill="#2F675D" text-anchor="start" letter-spacing="-3">84%</text>
+<text x="303" y="1052" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="24" font-weight="630" fill="#2F675D" text-anchor="start" letter-spacing="0">model confidence</text>
+<path d="M803 502 H950 V577 H803 Z M838 502 V544 H915 V502" fill="none" stroke="#962B48" stroke-width="2" />
+<path d="M738 638 Q825 612 874 565" fill="none" stroke="#962B48" stroke-width="4" stroke-dasharray="9 8"/>
+<path d="M855 571 L876 564 L868 587" fill="none" stroke="#962B48" stroke-width="4" />
+<circle cx="731" cy="640" r="15" fill="#FBF0E4" stroke="#962B48" stroke-width="3"/>
+<path d="M740 1005 Q805 995 837 951" fill="none" stroke="#2F675D" stroke-width="4" stroke-dasharray="9 8"/>
+<path d="M910 884 Q868 885 845 938" fill="none" stroke="#2F675D" stroke-width="4" stroke-dasharray="9 8"/>
+<circle cx="729" cy="1008" r="15" fill="#FBF0E4" stroke="#2F675D" stroke-width="3"/>
+<circle cx="841" cy="942" r="15" fill="#FBF0E4" stroke="#2F675D" stroke-width="3"/>
+<path d="M880 989 L904 1013 M904 989 L880 1013" fill="none" stroke="#2F675D" stroke-width="4" />
+<path d="M77 1238 H1003" fill="none" stroke="#C7AA9D" stroke-width="2" />
+<text x="78" y="1286" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="22" font-weight="650" fill="#685155" text-anchor="start" letter-spacing="0">REDS assessment · Data through 11 Oct 2026</text>
+<text x="1002" y="1286" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="750" fill="#962B48" text-anchor="end" letter-spacing="0">redhalflab.com</text>
+</svg>

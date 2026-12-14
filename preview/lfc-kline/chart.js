@@ -513,7 +513,10 @@ function initInteractiveChart(){
     select(active);
   }
   function change(selected){
-    const match=Number.isInteger(selected)?selected:(bars[active]?.first??openingFixture());
+    // Keep the notebook's fixture when leaving its month or season candle.
+    const bar=bars[active];
+    const focus=bar && bar.first<=brief.game && brief.game<=bar.lastMatch ? brief.game : bar?.first;
+    const match=Number.isInteger(selected)?selected:(focus??openingFixture());
     bars=series(el('period').value);
     if(!bars.length){
       chart.clear();active=0;notice.hidden=true;

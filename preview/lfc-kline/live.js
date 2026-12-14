@@ -80,7 +80,10 @@
         if(!response.ok)return;
         body=await response.text();
       }
-      if(body!==previous&&apply(JSON.parse(body)))previous=body;
+      if(body!==previous&&apply(JSON.parse(body))){
+        previous=body;
+        window.dispatchEvent(new Event('calendarready'));
+      }
       const game=gameAtSelection();
       if(game.pending&&game.kickoff*1000<=Date.now()){
         el('fixture-date').textContent=game.date+' · '+(deskEnglish?'Awaiting result':'等待赛果');
