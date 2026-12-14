@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+<title id="title">REDS gives Liverpool a 50.5% chance of scoring 2+ at Everton</title>
+<desc id="desc">Liverpool goal probabilities over 90 minutes: 0 goals 20.3%, 1 goal 29.1%, 2 goals 25.0%, 3 goals 16.3%, 4 or more goals 9.3%. REDS forecast dated 25 November 2026.</desc>
+<defs><linearGradient id="ink" x2="1" y2="1"><stop offset="0" stop-color="#241823"/><stop offset="1" stop-color="#101320"/></linearGradient></defs>
+<rect width="1080" height="1350" fill="url(#ink)"/>
+<path d="M690 0 H1080 V430 L472 200Z" fill="#532331" opacity=".52"/>
+<path d="M847 0 H1080 V255Z" fill="#712D3B" opacity=".55"/>
+<path d="M75.00,48 L1005.00,48" fill="none" stroke="#71515B" stroke-width="2"/>
+<text x="75.00" y="101" fill="#FCF0E6" text-anchor="start" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="25" font-weight="700" letter-spacing="4">RED HALF LAB</text>
+<text x="1005.00" y="101" fill="#E5D4DA" text-anchor="end" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="600" letter-spacing="2">29 NOV 2026</text>
+<text x="75.00" y="195" fill="#FFD1A9" text-anchor="start" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="27" font-weight="700" letter-spacing="3">EVERTON v LIVERPOOL</text>
+<text x="69.00" y="418" fill="#FFB184" text-anchor="start" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="220" font-weight="760" letter-spacing="-12">50.5%</text>
+<text x="75.00" y="508" fill="#FCF0E6" text-anchor="start" font-family="Georgia,serif" font-size="61" font-weight="450" letter-spacing="0">chance Liverpool score</text>
+<text x="75.00" y="581" fill="#FCF0E6" text-anchor="start" font-family="Georgia,serif" font-size="61" font-weight="450" letter-spacing="0">two goals or more</text>
+<text x="77.00" y="630" fill="#D8C3C9" text-anchor="start" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="27" font-weight="510" letter-spacing="0">REDS model forecast · 90 minutes</text>
+<path d="M75.00,694 L1005.00,694" fill="none" stroke="#71515B" stroke-width="2"/>
+<text x="75.00" y="746" fill="#FCF0E6" text-anchor="start" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="25" font-weight="700" letter-spacing="2">LIVERPOOL GOAL PROBABILITIES</text>
+<rect x="75.000" y="826" width="189.205" height="133" fill="#9695A4"/>
+<text x="169.60" y="805" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="31" font-weight="700" letter-spacing="0">20.3%</text>
+<text x="169.60" y="1004" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="700" letter-spacing="0">0</text>
+<rect x="264.205" y="826" width="270.750" height="133" fill="#C4BAC4"/>
+<text x="399.58" y="805" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="31" font-weight="700" letter-spacing="0">29.1%</text>
+<text x="399.58" y="1004" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="700" letter-spacing="0">1</text>
+<path d="M264.20,826 L264.20,959" fill="none" stroke="#221824" stroke-width="2.5"/>
+<rect x="534.955" y="826" width="232.082" height="133" fill="#EB6F79"/>
+<text x="651.00" y="805" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="31" font-weight="700" letter-spacing="0">25.0%</text>
+<text x="651.00" y="1004" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="700" letter-spacing="0">2</text>
+<path d="M534.95,826 L534.95,959" fill="none" stroke="#221824" stroke-width="2.5"/>
+<rect x="767.037" y="826" width="151.858" height="133" fill="#F29784"/>
+<text x="842.97" y="805" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="31" font-weight="700" letter-spacing="0">16.3%</text>
+<text x="842.97" y="1004" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="700" letter-spacing="0">3</text>
+<path d="M767.04,826 L767.04,959" fill="none" stroke="#221824" stroke-width="2.5"/>
+<rect x="918.895" y="826" width="86.105" height="133" fill="#FAC397"/>
+<text x="961.95" y="805" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="27" font-weight="700" letter-spacing="0">9.3%</text>
+<text x="961.95" y="1004" fill="#FCF0E6" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="700" letter-spacing="0">4+</text>
+<path d="M918.90,826 L918.90,959" fill="none" stroke="#221824" stroke-width="2.5"/>
+<path d="M538.95,1054 L1005.00,1054" fill="none" stroke="#FFB184" stroke-width="3"/>
+<path d="M75.00,1054 L530.95,1054" fill="none" stroke="#A5A0AE" stroke-width="3"/>
+<path d="M534.95,824 L534.95,974" fill="none" stroke="#120F19" stroke-width="5"/>
+<text x="304.98" y="1096" fill="#DAD0D7" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="650" letter-spacing="2">0–1 GOAL</text>
+<text x="769.98" y="1096" fill="#FFBD99" text-anchor="middle" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="700" letter-spacing="2">2+ GOALS</text>
+<path d="M75.00,1252 L1005.00,1252" fill="none" stroke="#71515B" stroke-width="2"/>
+<text x="75.00" y="1299" fill="#D8C3C9" text-anchor="start" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="22" font-weight="500" letter-spacing="0">REDS snapshot · 25 Nov 2026</text>
+<text x="1005.00" y="1299" fill="#FCF0E6" text-anchor="end" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="24" font-weight="650" letter-spacing="0">redhalflab.com</text>
+</svg>

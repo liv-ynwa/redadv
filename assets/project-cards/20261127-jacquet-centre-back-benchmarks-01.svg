@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+<title id="title">Four centre-back benchmarks REDS backs for Jacquet</title>
+<desc id="desc">Model confidence that Jacquet meets the average of Liverpool’s other centre-backs: tackles 84%, duel win rate 83%, interceptions 82%, aerial duel win rate 72%. REDS leaves dribbled past open, with six appearances in its centre-back sample. Data through 11 October 2026.</desc>
+<rect x="0" y="0" width="1080" height="1350" fill="#101C24" rx="0" />
+<rect x="0" y="0" width="1080" height="14" fill="#AC3650" rx="0" />
+<path d="M1080 190V573H696Z" fill="#152B33"/>
+<path d="M1080 326V573H883Z" fill="#1C333B"/>
+<text x="74" y="91" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="24" font-weight="750" text-anchor="start" letter-spacing="2">RED HALF LAB</text>
+<text x="1006" y="91" fill="#A0B6B8" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="650" text-anchor="end" letter-spacing="2">REDS FAN QUESTIONS</text>
+<path d="M74,125 L1006,125" fill="none" stroke="#3E555A" stroke-width="2" />
+<text x="73" y="235" fill="#F8EEE1" font-family="Georgia,serif" font-size="67" font-weight="500" text-anchor="start" letter-spacing="0">How does Jacquet compare</text>
+<text x="73" y="315" fill="#F8EEE1" font-family="Georgia,serif" font-size="67" font-weight="500" text-anchor="start" letter-spacing="0">with Liverpool’s centre-backs?</text>
+<text x="71" y="516" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="147" font-weight="760" text-anchor="start" letter-spacing="-8">4 / 5</text>
+<text x="466" y="454" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="37" font-weight="650" text-anchor="start" letter-spacing="0">benchmarks met in</text>
+<text x="466" y="507" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="37" font-weight="650" text-anchor="start" letter-spacing="0">the REDS assessment</text>
+<path d="M74,594 L1006,594" fill="none" stroke="#3E555A" stroke-width="2" />
+<text x="74" y="644" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">Model confidence in each finding</text>
+<text x="74" y="690" fill="#A0B6B8" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="25" font-weight="550" text-anchor="start" letter-spacing="0">Benchmark: average for Liverpool’s other centre-backs</text>
+<path d="M790.8,718 L790.8,973" fill="none" stroke="#DDB39C" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="74" y="753" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="600" text-anchor="start" letter-spacing="0">Tackles</text>
+<path d="M494,742 L918,742" fill="none" stroke="#395259" stroke-width="13" />
+<path d="M494,742 L851.4804150602174,742" fill="none" stroke="#87AC8E" stroke-width="13" />
+<circle cx="851.4804150602174" cy="742" r="9" fill="#D0E884"/>
+<text x="1006" y="753" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="750" text-anchor="end" letter-spacing="0">84%</text>
+<text x="74" y="820" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="600" text-anchor="start" letter-spacing="0">Duel win rate</text>
+<path d="M494,809 L918,809" fill="none" stroke="#395259" stroke-width="13" />
+<path d="M494,809 L844.7085157797239,809" fill="none" stroke="#87AC8E" stroke-width="13" />
+<circle cx="844.7085157797239" cy="809" r="9" fill="#D0E884"/>
+<text x="1006" y="820" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="750" text-anchor="end" letter-spacing="0">83%</text>
+<text x="74" y="887" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="600" text-anchor="start" letter-spacing="0">Interceptions</text>
+<path d="M494,876 L918,876" fill="none" stroke="#395259" stroke-width="13" />
+<path d="M494,876 L839.6139734920575,876" fill="none" stroke="#87AC8E" stroke-width="13" />
+<circle cx="839.6139734920575" cy="876" r="9" fill="#D0E884"/>
+<text x="1006" y="887" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="750" text-anchor="end" letter-spacing="0">82%</text>
+<text x="74" y="954" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="600" text-anchor="start" letter-spacing="0">Aerial duel win rate</text>
+<path d="M494,943 L918,943" fill="none" stroke="#395259" stroke-width="13" />
+<path d="M494,943 L799.9077559619761,943" fill="none" stroke="#87AC8E" stroke-width="13" />
+<circle cx="799.9077559619761" cy="943" r="9" fill="#D0E884"/>
+<text x="1006" y="954" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="32" font-weight="750" text-anchor="end" letter-spacing="0">72%</text>
+<text x="494" y="1005" fill="#A0B6B8" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="19" font-weight="650" text-anchor="start" letter-spacing="0">0%</text>
+<text x="790.8" y="1005" fill="#E9C1AA" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="19" font-weight="650" text-anchor="middle" letter-spacing="0">70% threshold</text>
+<text x="918" y="1005" fill="#A0B6B8" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="19" font-weight="650" text-anchor="end" letter-spacing="0">100%</text>
+<rect x="73" y="1025" width="933" height="93" fill="#253842" rx="8" />
+<text x="94" y="1063" fill="#F8EEE1" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Dribbled past</text>
+<text x="94" y="1095" fill="#C8D6D4" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="550" text-anchor="start" letter-spacing="0">Open question · six centre-back appearances in the sample</text>
+<path d="M74,1264 L1006,1264" fill="none" stroke="#3E555A" stroke-width="2" />
+<text x="74" y="1307" fill="#A0B6B8" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="550" text-anchor="start" letter-spacing="0">Data through 11 October 2026</text>
+<text x="1006" y="1307" fill="#D0E884" font-family="Avenir Next,Helvetica Neue,sans-serif" font-size="23" font-weight="700" text-anchor="end" letter-spacing="0">redhalflab.com</text>
+</svg>
