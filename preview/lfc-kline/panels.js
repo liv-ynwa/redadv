@@ -145,7 +145,7 @@ function eventTimeline(view,g){
   }
   for(const [minute,extra,ours,type,name,,after] of g.cards)events.push({minute,extra,after,team:ours?'利物浦':club(g),type,text:personName(name)});
   events.sort((a,b)=>Number(!!a.after)-Number(!!b.after)||a.minute-b.minute||(a.extra||0)-(b.extra||0));
-  const section=element('section',undefined,'event-timeline');section.append(element('h4','比赛事件'),element('small',g.goals.length+' 粒进球 · '+g.cards.length+' 条出牌记录'));
+  const section=element('section',undefined,'event-timeline');section.append(element('h4','比赛事件'),element('small',g.missingGoals?(deskEnglish?'Goal times unavailable':'进球时间缺测'):g.goals.length+' 粒进球 · '+g.cards.length+' 条出牌记录'));
   for(const e of events){
     const row=element('div',undefined,'event-row'),marker=element('i',undefined,'event-marker '+e.type);
     const kind={Yellow:'黄牌',Red:'红牌',YellowRed:'两黄变红',goal:'进球'}[e.type];marker.setAttribute('aria-label',kind);marker.setAttribute('role','img');marker.title=kind;
@@ -165,6 +165,7 @@ function reviewCore(view,game){
   heading.append(jump);view.append(heading);
   const lock=historyReviews.locks[game.date];
   if(lock)view.append(element('small','赛前锁定 '+lock.at.slice(0,16).replace('T',' ')+' UTC · 对账 '+lock.checked.slice(0,10)),sourceLink(lockLinkLabel(game.date),lockedReportLink(game.date)));
+  if(lock?.status==='partial')view.append(element('small',deskEnglish?'Some results are still pending.':'部分项目仍待对账。'));
   if(!rows){
     view.append(element('p',deskEnglish?'No REDS review is available for this fixture and metric.':'这场比赛暂无该项目的 REDS 对账。'));
     return;

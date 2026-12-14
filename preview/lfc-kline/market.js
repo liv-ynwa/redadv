@@ -3,7 +3,7 @@ Object.assign(marketData.team,historyReviews.team);
 for(const [date,review] of Object.entries(historyReviews.pulse)){
   marketData.pulse[date]={...marketData.pulse[date],...review};
 }
-const forecastKind=kind=>({lock:'赛前锁定',validation:'历史验证',replay:'模型回放'}[kind]??'历史验证');
+const forecastKind=kind=>({preview:'赛前预测',lock:'赛前锁定',validation:'历史验证',replay:'模型回放'}[kind]??'历史验证');
 // Transfer dates are registry dates. Injury snapshots identify fixtures, not injury onset.
 const absenceReasons = {
   'Ankle Injury':'脚踝受伤','Back Injury':'背伤','Broken ankle':'脚踝骨折','Chest Injury':'胸部受伤',
@@ -42,12 +42,12 @@ function note(parent,title,text,source){
 function gameAtSelection(){return matches[brief.game];}
 function venue(game){return game.home?'主场':'客场';}
 function showBriefNews(index){
-  const game=matches[index], previous=matches[index-1], view=el('brief-news');
+  const game=matches[index], previous=matches.slice(0,index).findLast(m=>!m.pending), view=el('brief-news');
   view.replaceChildren();
   const official=clubNews[game.date],fan=prematchQuestions[game.date];
-  const earlier=matches.slice(0,index).findLast(m=>m.season===game.season&&m.opp===game.opp);
+  const earlier=matches.slice(0,index).findLast(m=>!m.pending&&m.season===game.season&&m.opp===game.opp);
   const last=earlier??previous;
-  if(last){
+  if(last?.score){
     const context=element('section',undefined,'last-fixture');
     context.append(element('small',(earlier?'本赛季上次交手':'上一场英超')+' · '+last.date.slice(5)));
     const row=element('div');row.append(element('span',last.home?'利物浦':club(last)),element('b',(last.home?last.score:[...last.score].reverse()).join('–')),element('span',last.home?club(last):'利物浦'));context.append(row);view.append(context);
@@ -117,6 +117,8 @@ function showForecast(){
     if(locked){
       link.href=lockedReportLink(game.date);link.textContent=lockLinkLabel(game.date);
       view.append(element('small','赛前锁定 · '+locked.at.slice(0,16).replace('T',' ')+' UTC'));
+    }else if(game.pending){
+      view.append(element('small',game.lockedAt?'赛前锁定 · '+game.lockedAt.slice(0,16).replace('T',' ')+' UTC':'reds · 赛前预测'));
     }else view.append(element('small','reds 历史验证'));
     if(head==='match_score'||head==='team_dominance'){
       teamCharts(view,game,head);
@@ -140,7 +142,7 @@ function showForecast(){
   }
   view.append(element('small','redadv · '+forecastKind(r.kind)+(r.locked_at?' · '+r.locked_at.slice(0,16).replace('T',' ')+' UTC':'')));
   formPanel(view,index,block,r);
-  if(block&&historyReviews.threeLocks[game.date]&&!marketData.pulse[block.dates.at(-1)]?.three)
+  if(block&&historyReviews.threeLocks[game.date]?.kind==='lock'&&!marketData.pulse[block.dates.at(-1)]?.three)
     view.append(element('small','已锁定，等待三场全部完赛。'));
 }
 function showReview(){
@@ -148,6 +150,10 @@ function showReview(){
   view.querySelector('.history-plot')?.release();
   view.replaceChildren();
   if(brief.section!=='review')return;
+  if(game.pending){
+    view.append(element('p',deskEnglish?'The review will appear after full time.':'完赛后更新复盘和 K 线。'));
+    return;
+  }
   scoreboard(view,game);
   const nav=element('div',undefined,'review-tabs');nav.id='review-sections';nav.setAttribute('role','group');nav.setAttribute('aria-label','复盘内容');view.append(nav);
   options(nav.id,[['summary','状态'],['core','模型对账'],['events','事件与伤停']],brief.reviewTab,key=>{brief.reviewTab=key;showReview();el('review-sections').querySelector('[aria-pressed=true]').focus({preventScroll:true});});
@@ -171,7 +177,7 @@ function showReview(){
   if(!pulse.styleLocks?.length)styleProfile(view,pulse.style);
   for(const [question,url] of matchDiscussions[game.date]??[])note(view,'比赛日球迷讨论',question,['原讨论 ↗',url]);
 }
-const clubs={'AFC Bournemouth':'伯恩茅斯','Arsenal':'阿森纳','Aston Villa':'阿斯顿维拉','Brentford':'布伦特福德','Brighton & Hove Albion':'布莱顿','Chelsea':'切尔西','Crystal Palace':'水晶宫','Everton':'埃弗顿','Fulham':'富勒姆','Ipswich Town':'伊普斯维奇','Leicester City':'莱斯特城','Manchester City':'曼城','Manchester United':'曼联','Newcastle United':'纽卡斯尔联','Nottingham Forest':'诺丁汉森林','Southampton':'南安普顿','Tottenham Hotspur':'热刺','West Ham United':'西汉姆联','Wolverhampton Wanderers':'狼队'};
+const clubs={'Leeds United':'利兹联','Hull City':'赫尔城','Coventry City':'考文垂','Sunderland':'桑德兰','AFC Bournemouth':'伯恩茅斯','Arsenal':'阿森纳','Aston Villa':'阿斯顿维拉','Brentford':'布伦特福德','Brighton & Hove Albion':'布莱顿','Chelsea':'切尔西','Crystal Palace':'水晶宫','Everton':'埃弗顿','Fulham':'富勒姆','Ipswich Town':'伊普斯维奇','Leicester City':'莱斯特城','Manchester City':'曼城','Manchester United':'曼联','Newcastle United':'纽卡斯尔联','Nottingham Forest':'诺丁汉森林','Southampton':'南安普顿','Tottenham Hotspur':'热刺','West Ham United':'西汉姆联','Wolverhampton Wanderers':'狼队'};
 function club(game){return clubs[game.opp]??game.opp;}
 const players={'Freddie Woodman':'伍德曼','Giorgi Mamardashvili':'马马尔达什维利','Mohamed Salah':'萨拉赫','Virgil van Dijk':'范戴克','Alexis Mac Allister':'麦卡利斯特','Trent Alexander-Arnold':'阿诺德','Ryan Gravenberch':'赫拉芬贝赫','Cody Gakpo':'加克波','Luis Díaz':'迪亚斯','Dominik Szoboszlai':'索博斯洛伊','Diogo Jota':'若塔','Ibrahima Konaté':'科纳特','Andrew Robertson':'罗伯逊','Curtis Jones':'琼斯','Darwin Nunez':'努涅斯','Joseph Gomez':'戈麦斯','Conor Bradley':'布拉德利','Konstantinos Tsimikas':'齐米卡斯','Wataru Endo':'远藤航','Harvey Elliott':'埃利奥特','Federico Chiesa':'基耶萨','Jarell Quansah':'宽萨','Jayden Danns':'丹斯','Alisson Becker':'阿利松','Caoimhín Kelleher':'凯莱赫','Vítezslav Jaroš':'雅罗什'};
 const groups={team:['match_score','team_dominance'],player:['player_pass_share',...Object.keys(marketData.contracts).filter(h=>h.startsWith('player_')&&h!=='player_pass_share')],keeper:Object.keys(marketData.contracts).filter(h=>h.startsWith('goalkeeper_'))};
@@ -194,7 +200,7 @@ function paging(parent,page,count,change,subject){
 }
 const reportsEndpoint='https://mcp.redhalflab.com/cards/data/units/';
 const loadedReports=new Map();
-const latestReportDate=Object.keys(historyReviews.locks).sort().at(-1);
+let latestReportDate=Object.keys(historyReviews.locks).sort().at(-1);
 function lockLinkLabel(date){return date===latestReportDate?'reds 最新对账 ↗':'reds 本场对账 ↗';}
 function lockedReportLink(date){
   return redsLink(date===latestReportDate?'recon':'recon/'+historyReviews.locks[date].id);
@@ -275,7 +281,7 @@ function renderArchive(){
 }
 function renderModel(){
   const core=brief.study==='core';
-  el('model-fixture').textContent=gameAtSelection().date+' · '+club(gameAtSelection())+' · 赛前回放';
+  el('model-fixture').textContent=gameAtSelection().date+' · '+club(gameAtSelection())+(gameAtSelection().pending?' · 赛前预测':' · 赛前回放');
   options('models',[['core','reds'],['pulse','redadv']],core?'core':'pulse',id=>{brief.study=id==='core'?'core':'single';renderModel();});
   options('model-groups',core?[['team','球队'],['player','球员'],['keeper','门将']]:[['single','单场状态'],['three','三场走向'],['desk','风格与纪律']],core?brief.group:brief.study,id=>{
     if(core){brief.group=id;brief.head=groups[id][0];}else brief.study=id;
@@ -305,12 +311,14 @@ function fixtureList(){
 function chooseGame(index,locate=false){
   brief.game=index;brief.section='preview';
   const g=gameAtSelection();
-  const seasonGames=matches.filter(m=>m.season===g.season),last=seasonGames.at(-1);
+  const seasonGames=matches.filter(m=>m.season===g.season&&!m.pending),last=seasonGames.at(-1);
   document.querySelector('.intro small').textContent='英格兰超级联赛　/　';
   document.querySelector('.season').setAttribute('aria-label',g.season+' 赛季统计');
-  document.querySelectorAll('.season dd').forEach((n,i)=>n.textContent=[seasonGames.length,last.points,last.rank][i]);
+  document.querySelectorAll('.season dd').forEach((n,i)=>n.textContent=[seasonGames.length,last?.points??0,last?.rank??'—'][i]);
   document.querySelector('.season div:last-child dt').textContent=seasonGames.length===38?'最终排名':'当前排名';
-  el('fixture-date').textContent=g.date+'　·　第 '+(seasonGames.indexOf(g)+1)+' 场';
+  el('locate-fixture').disabled=Boolean(g.pending);
+  el('fixture-date').textContent=g.pending?g.date+' · '+(g.kickoff*1000<=Date.now()?
+    (deskEnglish?'Awaiting result':'等待赛果'):(deskEnglish?'Next league match':'下一场英超')):g.date+'　·　第 '+(seasonGames.indexOf(g)+1)+' 场';
   el('fixture-title').textContent=g.home?'利物浦 vs '+club(g):club(g)+' vs 利物浦';
   el('prev-game').disabled=!index;el('next-game').disabled=index===matches.length-1;
   const list=el('fixtures');
@@ -337,5 +345,5 @@ function initFixtureBrief(){
   for(const [id,step] of [['prev-game',-1],['next-game',1]])el(id).onclick=()=>{el('fixture-search').value='';fixtureList();chooseGame(brief.game+step,true);};
   el('fan-search').oninput=()=>renderFanList(true);
   el('fan-browse').onclick=()=>archivePicker(el('fan-picker').hidden);
-  initSeasonPicker();fixtureList();chooseGame(openingFixture);
+  initSeasonPicker();fixtureList();chooseGame(matches.length-1);
 }

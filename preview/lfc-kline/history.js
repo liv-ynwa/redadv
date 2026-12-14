@@ -16,22 +16,27 @@ function filterCalendar(){
   matches.splice(0,matches.length,...selected);
 }
 filterCalendar();
-const openingFixture=matches.length-1;
+function openingFixture(){return matches.findLastIndex(g=>!g.pending);}
 function initSeasonPicker(){
   const trigger=el('season-button'),menu=el('season-menu');
   const label=s=>s==='all'?'全部赛季':s;
-  trigger.textContent=label(chosenSeason);
   function open(value){menu.hidden=!value;trigger.setAttribute('aria-expanded',String(value));}
-  for(const s of ['all',...availableSeasons]){
-    const b=button(label(s),()=>{
-      chosenSeason=s;filterCalendar();trigger.textContent=label(s);
-      for(const opt of menu.children)opt.setAttribute('aria-pressed',String(opt===b));
-      open(false);trigger.focus({preventScroll:true});
-      el('fixture-search').value='';fixtureList();chooseGame(matches.length-1);
-      el('main').dispatchEvent(new Event('seasonchange'));
-    });
-    b.setAttribute('aria-pressed',String(s===chosenSeason));menu.append(b);
+  function draw(){
+    trigger.textContent=label(chosenSeason);
+    menu.replaceChildren();
+    for(const s of ['all',...availableSeasons]){
+      const b=button(label(s),()=>{
+        chosenSeason=s;filterCalendar();trigger.textContent=label(s);
+        for(const opt of menu.children)opt.setAttribute('aria-pressed',String(opt===b));
+        open(false);trigger.focus({preventScroll:true});
+        el('fixture-search').value='';fixtureList();chooseGame(matches.length-1);
+        el('main').dispatchEvent(new Event('seasonchange'));
+      });
+      b.setAttribute('aria-pressed',String(s===chosenSeason));menu.append(b);
+    }
   }
+  draw();
+  menu.addEventListener('calendarupdate',draw);
   trigger.onclick=()=>open(menu.hidden);
   document.addEventListener('click',e=>{if(!e.target.closest('.season-picker'))open(false);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);trigger.focus();}});

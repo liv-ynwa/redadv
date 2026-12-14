@@ -54,12 +54,16 @@ input[type=search]{min-width:0;border:1px solid var(--line);border-radius:4px;ba
 #main{height:clamp(335px,29vw,450px);width:100%}.chart-foot{padding:1px 14px 8px}
 .readout{display:grid;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line);font-size:13px}
 #quote{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-weight:700}
+.coverage-notice{margin:6px 14px 0;padding:7px 10px;border-left:3px solid #ad7820;background:#fbf6ea;color:#654a1f;font-size:12px}
+.range-value{margin-left:auto;color:var(--wine);font-size:12px;font-variant-numeric:tabular-nums}
 #quote time,#quote small{font-weight:400;font-variant-numeric:tabular-nums}
 #prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f8f4f3;border:1px solid var(--line);border-radius:4px;font-variant-numeric:tabular-nums}
 #prices div{padding:5px clamp(6px,1.3vw,12px)}
 #prices div+div{border-left:1px solid var(--line)}
 #prices dd{color:var(--wine);font-weight:700}
 #drivers{max-width:72ch;line-height:1.6}
+#candle-impact:not([hidden]){display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--wine);font-variant-numeric:tabular-nums}
+#candle-impact span{white-space:nowrap;color:var(--ink)}
 #model-fixture{display:block;margin-bottom:2px}.model-heading{align-items:center}
 #model-groups{padding:9px 12px 4px}#head-options{padding:3px 12px}
 .minor button{font-weight:400;color:var(--muted)}.minor button[aria-pressed=true]{background:var(--tint);color:var(--wine);font-weight:700}
@@ -86,7 +90,7 @@ td:last-child,th:last-child{text-align:right}
 @media(max-width:1100px){.wrap{width:calc(100% - 24px)}.workbench,.chart-column{gap:8px}.key{margin-left:0}}
 
 .panel-jumps{display:none}
-@media(max-width:900px){.chart-column{display:contents}.schedule{grid-area:schedule;position:static}.plot{grid-area:plot}.models{grid-area:models}#fixture-brief{grid-area:brief}.plot-title{display:flex;justify-content:space-between;align-items:center;gap:4px}.panel-jumps{display:flex;gap:10px}.panel-jumps a{padding:4px 0;color:var(--wine);font-size:12px;text-decoration:none}.wrap{width:calc(100% - 18px)}.workbench{grid-template-columns:minmax(0,1fr);grid-template-areas:'schedule' 'plot' 'brief' 'models'}.intro{padding:12px 0}.season{gap:7px}.season div{padding-left:7px}.season dd{font-size:20px}.schedule{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.schedule h2{border:0}.schedule #fixture-search{justify-self:end;width:min(150px,94%);margin:5px 9px}#fixtures{grid-column:1/-1;display:flex;overflow:auto;max-height:none;padding:0 0 3px;border-top:1px solid var(--line)}#fixtures button{width:auto;min-width:86px;grid-template-columns:1fr auto;gap:0 4px;flex:none;border-left:0;border-right:1px solid var(--line);border-bottom:2px solid transparent}#fixtures button+button{border-top:0}#fixtures button[aria-pressed=true]{border-bottom-color:var(--red)}#fixtures time{grid-column:1}#fixtures strong{grid-row:2;grid-column:1/3}#fixtures button small{grid-row:1;grid-column:2}.toolbar{gap:4px 8px}.key{margin-left:auto}#pace-buttons{border:0;padding:0}.choices button,.pagination button,.neighbors button,#locate-fixture{min-height:32px}.plot-title,.brief-head,.model-heading{padding:10px 12px}#main{height:320px}#prices{display:block;margin:3px 0}.match-heading{padding:10px 14px 7px}.match-heading h3{margin-bottom:3px}.neighbors{justify-content:flex-start;gap:18px}}
+@media(max-width:900px){.chart-column{display:contents}.schedule{grid-area:schedule;position:static}.plot{grid-area:plot}.models{grid-area:models}#fixture-brief{grid-area:brief}.plot-title{display:flex;justify-content:space-between;align-items:center;gap:4px}.panel-jumps{display:flex;gap:10px}.panel-jumps a{padding:4px 0;color:var(--wine);font-size:12px;text-decoration:none}.wrap{width:calc(100% - 18px)}.workbench{grid-template-columns:minmax(0,1fr);grid-template-areas:'schedule' 'plot' 'brief' 'models'}.intro{padding:12px 0}.season{gap:7px}.season div{padding-left:7px}.season dd{font-size:20px}.schedule{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.schedule h2{border:0}.schedule #fixture-search{justify-self:end;width:min(150px,94%);margin:5px 9px}#fixtures{grid-column:1/-1;display:flex;overflow:auto;max-height:none;padding:0 0 3px;border-top:1px solid var(--line)}#fixtures button{width:auto;min-width:86px;grid-template-columns:1fr auto;gap:0 4px;flex:none;border-left:0;border-right:1px solid var(--line);border-bottom:2px solid transparent}#fixtures button+button{border-top:0}#fixtures button[aria-pressed=true]{border-bottom-color:var(--red)}#fixtures time{grid-column:1}#fixtures strong{grid-row:2;grid-column:1/3}#fixtures button small{grid-row:1;grid-column:2}.toolbar{gap:4px 8px}.key{margin-left:auto}#pace-buttons{border:0;padding:0}.choices button,.pagination button,.neighbors button,#locate-fixture{min-height:32px}.plot-title,.brief-head,.model-heading{padding:10px 12px}#main{height:320px}#prices{margin:3px 0}.match-heading{padding:10px 14px 7px}.match-heading h3{margin-bottom:3px}.neighbors{justify-content:flex-start;gap:18px}}
 @media(max-width:365px){h1{font-size:23px}.season{gap:4px}.season div{padding-left:4px}.toolbar{padding-left:7px;padding-right:7px}.key{margin-left:0}}
 
 @media(min-width:761px) and (max-width:900px){.workbench{grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:'schedule schedule' 'plot brief' 'models brief'}.panel-jumps{display:none}}
@@ -232,3 +236,5 @@ td:last-child,th:last-child{text-align:right}
 .discipline-line{padding:5px 0}
 .discipline-line>div{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;font-size:12px}
 .discipline-line small{margin-left:auto}
+
+@media(max-width:480px){#prices dd{font-size:11px}#prices div{padding:5px 4px}.range-value{margin-left:0}}

@@ -144,7 +144,7 @@ function styleLockBoard(view,items,review){
 }
 function disciplineBoard(view,card,review){
   const board=element('section',undefined,'discipline-board'),head=element('header');
-  head.append(element('h4','纪律'),element('small',card.locked_at?'赛前锁定':'历史回放'));board.append(head);
+  head.append(element('h4','纪律'),element('small',card.locked_at?'赛前锁定':card.preview?'赛前预测':'历史回放'));board.append(head);
   const f=card.forecast,a=card.actual;
   if(Number.isFinite(f.yellow_count)){
     const pair=element('div',undefined,'booking-pair');
