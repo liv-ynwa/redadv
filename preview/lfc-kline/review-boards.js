@@ -1,7 +1,7 @@
 // Match sheets are independent of model labels. Join only unambiguous names or official IDs.
 function matchRole(game,name){
   const sheet=matchSheets[game.date]?.lfc;
-  if(!sheet||name==='利物浦')return '';
+  if(!sheet||sheet.starters||name==='利物浦')return '';
   const id=officialPlayers[name],same=p=>p[0]===name||(id!=null&&p[4]===id);
   if(sheet.xi.some(same))return '首发';
   const bench=sheet.bench.find(same);
@@ -11,13 +11,19 @@ function matchRole(game,name){
 function lineupBoard(view,game,sheet,review=false){
   const board=element('section',undefined,'sheet-board'),sides=element('div',undefined,'sheet-teams');
   const header=element('header'),body=element('div');
-  header.append(element('h4','官方比赛名单'),sourceLink('英超 ↗','https://www.premierleague.com/match/'+sheet.officialId));
+  const summary=!!sheet.lfc.starters;
+  if(summary)header.append(element('h4',deskEnglish?'Squad by position':'位置分布'));
+  else header.append(element('h4','官方比赛名单'),sourceLink('英超 ↗','https://www.premierleague.com/match/'+sheet.officialId));
   board.append(header);
-  if(game.date!==sheet.date)board.append(element('small','英超官方比赛日期 '+sheet.date));
+  if(!summary&&game.date!==sheet.date)board.append(element('small','英超官方比赛日期 '+sheet.date));
   board.append(sides,body);view.append(board);
   let side='lfc',tab='xi';
   function draw(){
-    const team=sheet[side],tabs=element('div',undefined,'sheet-tabs');
+    const raw=sheet[side];
+    const slots=counts=>Object.entries(counts).flatMap(([pos,n])=>Array.from({length:n},(_,i)=>[
+      (deskEnglish?({G:'Goalkeeper',D:'Defender',M:'Midfielder',F:'Forward'}[pos]||'Player'):
+        ({G:'门将',D:'后卫',M:'中场',F:'前锋'}[pos]||'球员'))+' '+(i+1),pos==='?'?'–':pos,pos==='?'?null:pos]));
+    const team=summary?{xi:slots(raw.starters),bench:slots(raw.reserves)}:raw,tabs=element('div',undefined,'sheet-tabs');
     for(const b of sides.children)b.setAttribute('aria-pressed',String(b.dataset.side===side));
     body.replaceChildren(tabs);
     for(const [key,title] of [['xi','首发'],['bench','替补']]){
@@ -25,6 +31,7 @@ function lineupBoard(view,game,sheet,review=false){
       b.dataset.tab=key;b.setAttribute('aria-pressed',String(key===tab));tabs.append(b);
     }
     function tabsFocus(){body.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});}
+    if(summary)tabs.append(element('strong',deskEnglish?'Anonymous slots':'匿名位置'));
     if(team.shape)tabs.append(element('strong',team.shape));
     const list=element('div',undefined,'sheet-list');
     const positions={G:'门将',D:'后卫',M:'中场',F:'前锋'};
@@ -148,7 +155,7 @@ function disciplineBoard(view,card,review){
   const f=card.forecast,a=card.actual;
   if(Number.isFinite(f.yellow_count)){
     const pair=element('div',undefined,'booking-pair');
-    for(const [label,value] of [['预计黄牌',fmt(f.yellow_count)],...(review?[['实际黄牌',a?.yellow_count??'待核对']]:[])]){
+    for(const [label,value] of [['预计黄牌',fmt(f.yellow_count)],...(review?[[card.band?(deskEnglish?'Booking range':'黄牌区间'):'实际黄牌',card.band??a?.yellow_count??'待核对']]:[])]){
       const cell=element('div');cell.append(element('small',label),element('strong',String(value)));pair.append(cell);
     }
     board.append(pair);
@@ -157,7 +164,7 @@ function disciplineBoard(view,card,review){
     if(!Number.isFinite(f[key]))continue;
     const line=element('div',undefined,'discipline-line'),caption=element('div');
     caption.append(element('span',label+'概率'),element('b',Math.round(f[key]*100)+'%'));
-    if(review)caption.append(element('small',hit==null?'待核对':hit?yes:no));
+    if(review&&a)caption.append(element('small',hit==null?'待核对':hit?yes:no));
     line.append(caption,probabilityBar(f[key]));board.append(line);
   }
   view.append(board);

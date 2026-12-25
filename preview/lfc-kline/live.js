@@ -9,6 +9,7 @@
   let previous='',loading=false;
 
   function apply({version,season,desk,reviews,sheets}){
+    if(Object.values(sheets||{}).some(sheet=>!sheet.lfc?.starters||!sheet.opp?.starters) && typeof officialPlayers==='undefined')return false;
     if(version!==1||season!==baseSeason||!desk?.fixtures?.length||!reviews||!sheets)return false;
     const played=desk.fixtures.filter(g=>!g.pending);
     if(!played.length||played.at(-1).date<historyFixtures.findLast(g=>!g.pending).date||

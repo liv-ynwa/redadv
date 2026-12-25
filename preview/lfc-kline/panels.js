@@ -5,11 +5,11 @@ const transferClubs={'Liverpool U21':'利物浦 U21',Liverpool:'利物浦','With
 function personName(name){return players[name]??injuryNames[name]??transferPeople[name]??name;}
 function transferBoard(view,rows){
   const board=element('section',undefined,'transfer-board');
-  const heading=element('header');heading.append(element('h4','近期转会登记'),element('small',rows.length+' 笔'));
+  const heading=element('header');heading.append(element('h4','近期转会登记'),element('small',rows.reduce((n,r)=>n+(r.length===3?r[2]:1),0)+' 笔'));
   const filters=element('div',undefined,'flow-filters'),list=element('div');
   filters.setAttribute('role','group');filters.setAttribute('aria-label','转会方向');
   board.append(heading,filters,list);view.append(board);
-  const direction=([,,from,to])=>[from,to].includes('Liverpool U21')?'队内':to==='Liverpool'?'转入':'转出';
+  const direction=([,key,from,to])=>({internal:'队内',in:'转入',out:'转出'}[key])||([from,to].includes('Liverpool U21')?'队内':to==='Liverpool'?'转入':'转出');
   function draw(filter){
     const picked=rows.filter(r=>filter==='全部'||direction(r)===filter).slice().reverse();
     list.replaceChildren();
@@ -17,7 +17,8 @@ function transferBoard(view,rows){
     for(const [date,name,from,to] of picked){
       const dir=direction([date,name,from,to]),row=element('div',undefined,'flow-row'),label=element('div');
       const team=t=>clubs[t]??transferClubs[t]??t;
-      label.append(element('b',personName(name)),element('small',team(from)+' → '+team(to)));
+      if(to==null) label.append(element('b',deskEnglish?from+' registrations':from+' 笔登记'));
+      else label.append(element('b',personName(name)),element('small',team(from)+' → '+team(to)));
       row.append(element('time',date.slice(5)),element('span',dir,dir==='转出'?'flow-out':'flow-in'),label);list.append(row);
     }
   }
@@ -137,6 +138,27 @@ function scoreboard(view,g){
   board.append(element('small','全场结束'),element('span',left),element('strong',(g.home?g.score:[...g.score].reverse()).join(' : ')),element('span',right));view.append(board);
 }
 function eventTimeline(view,g){
+  if(g.periods){
+    const section=element('section',undefined,'event-timeline');
+    section.append(element('h4',deskEnglish?'Match events by half':'半场事件汇总'),
+      element('small',deskEnglish?'Both teams combined':'双方合计'));
+    g.periods.forEach(([goals,cards],i)=>{
+      for(const [kind,label,count] of [['goal',deskEnglish?'Goals':'进球',g.missingGoals?null:goals],
+        ['Yellow',deskEnglish?'Cards':'出牌',cards]]){
+        const row=element('div',undefined,'event-row');
+        row.append(element('time',deskEnglish?(i?'2H':'1H'):(i?'下半场':'上半场')),
+          element('i',undefined,'event-marker '+kind),element('span',label),element('small',String(count??'—')));
+        section.append(row);
+      }
+    });
+    view.append(section);
+    if(g.absenceCount){
+      const summary=element('section',undefined,'injury-list');
+      summary.append(element('h4',deskEnglish?'Absences':'伤停汇总'),element('b',String(g.absenceCount)));
+      view.append(summary);
+    }
+    return;
+  }
   const events=[];
   let gf=0,ga=0;
   for(const [minute,extra,ours] of g.goals){
@@ -216,9 +238,10 @@ function stylePreview(view,index){
   if(past.length){
     const history=element('section',undefined,'discipline-history');history.append(element('h4','近 '+past.length+' 场 · 风格与纪律'));
     for(const g of past){
-      const {discipline,style}=marketData.pulse[g.date],row=element('div',undefined,'discipline-row');
+      const {discipline,bookingBand,style}=marketData.pulse[g.date],row=element('div',undefined,'discipline-row');
       const id=element('div');id.append(element('small',g.date.slice(5)),element('b',club(g)));
       const markers=element('div',undefined,'discipline-marks');
+      if(bookingBand)markers.append(element('i',undefined,'event-marker Yellow'),element('small',bookingBand+(deskEnglish?' cards':' 张牌')));
       if(discipline){
         for(const [type,n] of [['Yellow',discipline.yellow],['Red',discipline.red]])for(let j=0;j<n;j++)markers.append(element('i',undefined,'event-marker '+type));
         markers.append(element('small',discipline.yellow+' 黄 · '+discipline.red+' 红'));

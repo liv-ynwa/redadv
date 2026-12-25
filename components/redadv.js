@@ -663,10 +663,11 @@
         aria-label="${esc(h.date+' vs '+h.opponent+', forecast '+fmt(h.estimate,unit)+', actual '+(h.actual??'Pending'))}"
         style="left:${left/width*100}%;width:${(right-left)/width*100}%"></button>`;
     }).join('');
+    const reviewsOnly=history.some(h=>h.actual==='Reviewed'||h.actual==='Unavailable')&&!history.some(h=>valid(h.observed));
     const dots = unit==='%' ? history.map((h,i) => {
       if (h.future) return '';
-      const fill = valid(h.observed) ? (h.observed > 0 ? '#00796f' : 'white') : '#ddd4d6';
-      return `<circle cx="${x(i)}" cy="198" r="4" fill="${fill}" stroke="${valid(h.observed)?'#0b5d56':'#b5a7ab'}"/>`;
+      const fill = reviewsOnly ? (h.actual==='Reviewed'?'#00796f':'white') : valid(h.observed) ? (h.observed > 0 ? '#00796f' : 'white') : '#ddd4d6';
+      return `<circle cx="${x(i)}" cy="198" r="4" fill="${fill}" stroke="${reviewsOnly||valid(h.observed)?'#0b5d56':'#b5a7ab'}"/>`;
     }).join('') : '';
     return `<div class="mp-linechart"><div class="mp-legend">${legend}</div>
       <div class="mp-plot" style="--mp-probe-x:${x(selected)/width*100}%">
@@ -675,7 +676,7 @@
       ${history.at(-1).future?`<rect class="mp-future-lane" x="${x(history.length-1)-12}" y="8" width="24" height="147" rx="5"/>`:''}${ticks.join('')}${keys.map(series).join('')}${axis}${dots}${cross}</svg>
       <div class="mp-hit-columns" role="group" aria-label="Select a match. Use the arrow keys to move, or Home and End to jump to the first or last match.">${buttons}</div></div>
       <div class="mp-chart-footer">
-        ${unit==='%'?'<div class="mp-event-key"><span><i></i>Occurred</span><span><i></i>Did not occur</span></div>':''}
+        ${unit==='%'&&reviewsOnly?'<div class="mp-event-key"><span><i></i>Reviewed</span><span><i></i>Unavailable</span></div>':unit==='%'?'<div class="mp-event-key"><span><i></i>Occurred</span><span><i></i>Did not occur</span></div>':''}
         <div class="mp-chart-stepper" role="group" aria-label="Match history">
           <button type="button" data-step="-1" aria-label="Previous chart point" aria-disabled="${selected===0}">${icon('chevron')}</button>
           <span><b>${selected+1}</b> / ${history.length} matches</span>
@@ -1046,14 +1047,17 @@
           <p>Liverpool bookings over 90 minutes</p></section>
         <section class="mp-probs"><h4>Match probabilities</h4>${cardProbability('No yellow cards',d.zero,'yellow')}${cardProbability('Red card shown',d.red,'red')}
           <div class="mp-scale"><span>0%</span><span>100%</span></div></section></div></article>`;
-      const max=Math.max(1,Math.ceil(Math.max(...rows.flatMap(r=>[r.expected,r.actual]).filter(valid))));
+      const grouped=rows.some(r=>r.band);
+      const max=Math.max(grouped?8:1,Math.ceil(Math.max(...rows.flatMap(r=>[r.expected,r.actual]).filter(valid))));
+      const interval=r=>{const [lo,hi]=r.band==='6+'?[6,max]:r.band==='3–5'?[3,5]:[0,2];
+        return '<i style="margin-left:'+lo/max*100+'%;width:'+(hi-lo)/max*100+'%"></i><b>'+esc(r.band)+'</b>';};
       const comparisons=rows.map(r=>`<div class="mp-pair-row"><span>${esc(r.date)} · ${esc(r.opponent)}</span>
-        <div>${['expected','actual'].map(key=>`<div class="mp-pair-bar is-${key}">${valid(r[key])?`<i style="width:${bound(r[key]/max*100)}%"></i>`:''}<b>${valid(r[key])?fixed(r[key],key==='expected'?2:0):'—'}</b></div>`).join('')}</div></div>`).join('');
-      const detail=table(['Match / Lock time (UTC+8)','Expected bookings','Actual bookings','No booking chance','No bookings','Red card chance','Red card shown'],rows.map(r=>[
-        esc(r.date+' vs '+r.opponent)+'<small>'+esc(r.locked||'')+'</small>',fixed(r.expected,2),esc(r.actual??'Pending'),valid(r.zero)?fixed(r.zero,2)+'%':'Unavailable',r.zeroActual==null?'Unavailable':r.zeroActual?'Yes':'No',
-        valid(r.red)?fixed(r.red,2)+'%':'Unavailable',r.redActual==null?'Pending':r.redActual?'Red card':'No red card']));
-      return `<article class="mp-sheet mp-discipline">${title}<div class="mp-chart-head"><h4>Forecast and actual bookings</h4><small>Unit · cards</small></div>
-        <div class="mp-legend"><span><i class="mp-key is-yellow"></i>Forecast</span><span><i class="mp-key is-ink"></i>Actual</span></div>
+        <div>${['expected','actual'].map(key=>`<div class="mp-pair-bar is-${key}">${key==='actual'&&r.band?interval(r):valid(r[key])?`<i style="width:${bound(r[key]/max*100)}%"></i>`:''}<b>${valid(r[key])?fixed(r[key],key==='expected'?2:0):'—'}</b></div>`).join('')}</div></div>`).join('');
+      const detail=table(['Match / Lock time (UTC+8)','Expected bookings',grouped?'Booking range':'Actual bookings','No booking chance','No bookings','Red card chance','Red card shown'],rows.map(r=>[
+        esc(r.date+' vs '+r.opponent)+'<small>'+esc(r.locked||'')+'</small>',fixed(r.expected,2),esc(r.band??r.actual??'Pending'),valid(r.zero)?fixed(r.zero,2)+'%':'Unavailable',r.zeroActual==null?'Unavailable':r.zeroActual?'Yes':'No',
+        valid(r.red)?fixed(r.red,2)+'%':'Unavailable',r.redActual==null?(r.band?'Not published':'Pending'):r.redActual?'Red card':'No red card']));
+      return `<article class="mp-sheet mp-discipline">${title}<div class="mp-chart-head"><h4>Forecast and ${grouped?'booking range':'actual bookings'}</h4><small>Unit · cards</small></div>
+        <div class="mp-legend"><span><i class="mp-key is-yellow"></i>Forecast</span><span><i class="mp-key is-ink"></i>${grouped?'Range':'Actual'}</span></div>
         ${comparisons||empty('No completed records yet.')}<details class="mp-disclosure"><summary>Discipline by match ${icon('down')}</summary>${detail}</details></article>`;
     }
     act(b){if(b.hasAttribute('data-mode')){this.mode=b.dataset.mode;this.refresh('data-mode',this.mode);}}
@@ -1147,7 +1151,7 @@
       if(!f.score)return empty('No score prediction for this match yet.');
       const models=(this.data.models||[]).filter(m=>f.routes?.[m.key]);
       const model=models.find(m=>m.key===this.eventModel)||models[0], route=f.routes?.[model?.key];
-      const pick=(p)=>'<div class="mp-nom"><span>'+esc(p.name)+'</span><b>'+fmt(p.probability,'%')+'</b>'+(f.kind==='played'?resultBadge(p.hit):'')+'</div>';
+      const pick=(p)=>'<div class="mp-nom"><span>'+esc(p.name)+'</span><b>'+fmt(p.probability,'%')+'</b>'+(f.kind==='played'?(p.review?'<span class="mp-neutral">'+esc(p.review)+'</span>':resultBadge(p.hit)):'')+'</div>';
       const teamLabels=fixtureOrder(f,['Liverpool',f.opponent]).map(esc).join(' / ');
       const cards=f.score.map((v,i)=>{
         const which=i===0?'main':'backup', list=route?.scorers?.[which];
@@ -1232,7 +1236,7 @@
           esc(x.fixture),pointText(x.point)+'<small>'+rangeText(x.window)+'</small>',pct(x.confidence),pointText(x.actual),verdict(x.hit)]))+scoreMethod(key);
       }else if(r.events?.length){
         content=table(['Match','Red card chance','Red card shown','No booking chance','No bookings'],r.events.map(x=>[
-          esc(x.date+' vs '+x.opponent),fmt(x.red,'%'),x.redActual==null?'Pending':x.redActual?'Yes':'No',fmt(x.zero,'%'),x.zeroActual==null?'Pending':x.zeroActual?'Yes':'No']));
+          esc(x.date+' vs '+x.opponent),fmt(x.red,'%'),x.redActual==null?(x.band?'Not published':'Pending'):x.redActual?'Yes':'No',fmt(x.zero,'%'),x.zeroActual==null?(x.band?'Not published':'Pending'):x.zeroActual?'Yes':'No']));
       }else{
         content=table(['Match','Lead time','Predicted style','Observed style','Check'],r.reviews.map(x=>[
           esc(x.date+' vs '+x.opponent),esc(matchesAhead(x.horizon)),esc(x.label),esc(x.actual??'Pending'),verdict(x.hit,'style')]));
